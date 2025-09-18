@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portafolio - Soren Villagomez</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- ENCABEZADO -->
+  <header class="encabezado">
+    <h1 class="nombre">Soren Villagomez</h1>
+    <nav class="menu">
+      <ul>
+        <li><a href="#perfil">Perfil</a></li>
+        <li><a href="#experiencia">Experiencia</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- PERFIL -->
+    <section id="perfil" class="seccion">
+      <h2>Perfil</h2>
+  
+  <p>
+    Soy estudiante de <strong>Ingeniería en Desarrollo de Software Multiplataforma</strong> con gran interés en el 
+    <strong>análisis de datos</strong>, la creación de <strong>dashboards</strong> interactivos y la 
+    <strong>automatización de procesos</strong>. Me apasiona aplicar soluciones tecnológicas que optimicen 
+    el flujo de trabajo y mejoren la toma de decisiones.
+  </p>
+  <p>
+    Manejo diversas tecnologías y lenguajes de programación, entre ellos: 
+    <strong>React.js</strong>, JavaScript, HTML, CSS, PHP, MySQL, Node.js, y herramientas de automatización 
+    como <strong>Power Automate</strong> y <strong>KNIME</strong>.
+  </p>
+</section>
+
+   
+
+    <!-- EXPERIENCIA -->
+    <section id="experiencia" class="seccion">
+      <h2>Experiencia</h2>
+  <ul class="lista-experiencia">
+  <li>
+    <strong>Feb 2025 – Actual:</strong>  
+    <span class="proyecto">Automatización de Procesos (Analista de Datos) en Bosch RexRoth</span>  
+    <p>Digitalicé y automatizé flujos de trabajo para optimizar procesos internos en la organización.</p>
+    <em>Tecnologías usadas:</em> Power Automate, KNIME, Excel Avanzado, SharePoint.
+  </li>
+
+  <li>
+    <strong>Ene 2024 – Abr 2024:</strong>  
+    <span class="proyecto">Sistema de Inventario (Desarrollador)</span>  
+    <p>Desarrollé un sistema de inventario para el área de soporte en la Torre Administrativa de Santa Catarina, mejorando el seguimiento de equipos.</p>
+    <em>Tecnologías usadas:</em> HTML, CSS, JavaScript, PHP, MySQL.
+  </li>
+
+  <li>
+    <strong>Sep 2023 - Dic 2023 :</strong>  
+    <span class="proyecto">TarPlus</span>  
+    <p>Participé en el diseño y desarrollo de funcionalidades clave para la plataforma TarPlus.</p>
+    <em>Tecnologías usadas:</em> React, Node.js, Arduino, Git.
+  </li>
+</ul>
+
+
+    </section>
+  </main>
+
+  <!-- PIE DE PÁGINA -->
+  <footer class="pie">
+    <p>&copy; <span id="anio"></span> Soren Villagomez</p>
+    <div class="redes">
+      <a href="https://github.com/sorenn24" target="_blank" class="link-red">
+        <!-- Icono GitHub -->
+        <svg viewBox="0 0 24 24" class="icono">
+          <path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.11.79-.25.79-.56v-2.1c-3.22.7-3.9-1.4-3.9-1.4-.53-1.35-1.3-1.7-1.3-1.7-1.06-.72.08-.71.08-.71 1.18.08 1.8 1.22 1.8 1.22 1.04 1.78 2.72 1.27 3.38.97.11-.76.41-1.27.74-1.56-2.57-.29-5.27-1.29-5.27-5.74 0-1.27.46-2.31 1.22-3.13-.12-.3-.53-1.54.12-3.22 0 0 1-.32 3.29 1.2a11.4 11.4 0 0 1 6 0c2.29-1.52 3.29-1.2 3.29-1.2.66 1.68.24 2.92.12 3.22.76.82 1.22 1.86 1.22 3.13 0 4.46-2.71 5.45-5.29 5.73.42.36.8 1.06.8 2.14v3.17c0 .31.21.68.8.56A11.5 11.5 0 0 0 12 .5z"/>
+        </svg>
+        GitHub
+      </a>
+      <a href="https://www.linkedin.com/in/s-villagomez-245b942a6?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" target="_blank" class="link-red">
+        <!-- Icono LinkedIn -->
+        <svg viewBox="0 0 24 24" class="icono">
+          <path d="M4.98 3.5C4.98 4.88 3.86 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM0 8h5v16H0zM8 8h4.8v2.2h.07c.67-1.2 2.3-2.46 4.73-2.46C21.4 7.74 24 10 24 14.3V24h-5v-8.5c0-2.03-.04-4.64-2.82-4.64-2.83 0-3.26 2.21-3.26 4.49V24H8z"/>
+        </svg>
+        LinkedIn
+      </a>
+    </div>
+    <script>
+      document.getElementById('anio').textContent = new Date().getFullYear();
+    </script>
+  </footer>
+</body>
+</html>
