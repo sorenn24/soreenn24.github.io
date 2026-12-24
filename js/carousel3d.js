@@ -144,6 +144,11 @@
 
     function goTo(index) {
       const normalized = ((index % total) + total) % total;
+      if (total <= 2) {
+        targetOffset = normalized;
+        notify(normalized);
+        return;
+      }
       let delta = normalized - (((Math.round(targetOffset) % total) + total) % total);
       if (delta > total / 2) delta -= total;
       if (delta < -total / 2) delta += total;
@@ -152,11 +157,19 @@
     }
 
     function next() {
+      if (total <= 2) {
+        goTo(activeIdx + 1);
+        return;
+      }
       targetOffset += 1;
       notify(Math.round(targetOffset));
     }
 
     function prev() {
+      if (total <= 2) {
+        goTo(activeIdx - 1);
+        return;
+      }
       targetOffset -= 1;
       notify(Math.round(targetOffset));
     }
@@ -174,7 +187,8 @@
       const dx = e.clientX - startX;
       movedDist = Math.abs(dx);
       const sensitivity = Math.max(240, stageEl.clientWidth * 0.42);
-      targetOffset = dragStartOffset - dx / sensitivity;
+      const nextVal = dragStartOffset - dx / sensitivity;
+      targetOffset = total <= 2 ? Math.max(-0.25, Math.min(total - 0.75, nextVal)) : nextVal;
     });
 
     const endDrag = (e) => {
@@ -192,8 +206,11 @@
           return;
         }
       }
-      targetOffset = Math.round(targetOffset);
-      notify(targetOffset);
+      const snapped = total <= 2
+        ? Math.max(0, Math.min(total - 1, Math.round(targetOffset)))
+        : Math.round(targetOffset);
+      targetOffset = snapped;
+      notify(snapped);
     };
 
     stageEl.addEventListener("pointerup", endDrag);
@@ -215,8 +232,10 @@
 
       meshes.forEach((mesh, i) => {
         let diff = i - currentOffset;
-        while (diff > total / 2) diff -= total;
-        while (diff < -total / 2) diff += total;
+        if (total > 2) {
+          while (diff > total / 2) diff -= total;
+          while (diff < -total / 2) diff += total;
+        }
 
         const absD = Math.abs(diff);
         const focus = Math.max(0, 1 - absD);
@@ -272,8 +291,10 @@
     function layout() {
       slides.forEach((el, i) => {
         let diff = i - active;
-        if (diff > total / 2) diff -= total;
-        if (diff < -total / 2) diff += total;
+        if (total > 2) {
+          if (diff > total / 2) diff -= total;
+          if (diff < -total / 2) diff += total;
+        }
         el.style.transform = `translateX(${diff * 68}%) scale(${diff === 0 ? 1 : 0.82})`;
         el.style.opacity = diff === 0 ? "1" : "0.45";
         el.style.zIndex = diff === 0 ? "3" : "1";

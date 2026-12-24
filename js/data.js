@@ -100,7 +100,7 @@ window.PORTFOLIO_DATA = {
     }
   ],
 
-  /* 3 Sistemas reales con capturas reales + POS en modo demo offline */
+  /* 2 Sistemas activos con capturas reales + POS en modo demo offline */
   projects: [
     {
       id: "pos",
@@ -150,69 +150,17 @@ window.PORTFOLIO_DATA = {
       }
     },
     {
-      id: "opscontrol",
+      id: "limpieza",
       num: "02",
       year: "2026",
-      title: "OpsControl — Panel Operativo y Ventas",
-      context: "Plataforma interna · Administración de sucursales",
-      badge: "Capturas reales",
-      cover: "./assets/projects/ops-admin.png",
-      liveDemoUrl: null,
-      demoHint: null,
-      description:
-        "Sistema web interno para control de líderes, horarios semanales por sucursal, captura y auditoría de tickets de venta extraordinaria y reportes operativos centralizados.",
-      stack: ["JavaScript (SPA)", "PWA", "Node.js", "Express", "MongoDB", "Mongoose", "express-session", "bcryptjs", "Sharp", "Render"],
-      gallery: [
-        {
-          src: "./assets/projects/ops-admin.png",
-          title: "Panel de Administración y Líderes",
-          caption: "Gestión centralizada de cuentas de líderes por sucursal con control de acceso por PIN, pestañas de Reportes, Tickets i24, Horarios y Ventas Extraordinarias."
-        },
-        {
-          src: "./assets/projects/ops-horarios.png",
-          title: "Programación de Horarios Semanales",
-          caption: "Matriz semanal por sucursal y turno (T1, T2, T3) para planeación y validación de cobertura operativa."
-        },
-        {
-          src: "./assets/projects/ops-venta-extra.png",
-          title: "Captura de Venta Extraordinaria",
-          caption: "Formulario rápido móvil/escritorio para registrar tickets extraordinarios por sucursal, fecha y turno."
-        },
-        {
-          src: "./assets/projects/ops-login.png",
-          title: "Acceso Protegido para Líderes",
-          caption: "Autenticación con selector de perfil y PIN respaldada por sesiones seguras en MongoDB (express-session + bcryptjs)."
-        }
-      ],
-      caseStudy: {
-        role: "Análisis operativo, desarrollo full-stack y despliegue",
-        status: "Uso interno corporativo · Galería real con datos de demostración",
-        privacyNote:
-          "Por confidencialidad interna no se enlaza el servidor en producción ni se muestran datos reales de personal o ventas. Las capturas corresponden a la interfaz real cargada con perfiles ficticios.",
-        problem:
-          "El seguimiento de ventas extraordinarias, horarios y reportes entre sucursales dependía de capturas dispersas, retrasando la revisión gerencial y dificultando auditorías.",
-        solution:
-          "Desarrollé una SPA modular con backend REST en Node.js/Express y MongoDB que centraliza captura de tickets, administración de líderes, horarios semanales y reportes ejecutivos.",
-        highlights: [
-          "Backend REST en Node.js + Express + Mongoose con autenticación bcryptjs y sesiones persistentes.",
-          "Optimización de comprobantes fotográficos en servidor mediante Sharp.",
-          "Interfaz responsiva PWA para uso rápido desde celular o escritorio en sucursal.",
-          "Despliegue automatizado con render.yaml."
-        ]
-      }
-    },
-    {
-      id: "limpieza",
-      num: "03",
-      year: "2026",
-      title: "Hub Operativo — Ventas por Hora y Limpieza",
-      context: "Plataforma en sucursal · Cortes y auditoría",
+      title: "Hub Operativo — Ventas por Hora, Limpieza y Panel de Liderazgo",
+      context: "Plataforma activa en sucursal · Cortes y auditoría",
       badge: "Capturas reales",
       cover: "./assets/projects/hub-inicio.png",
       liveDemoUrl: null,
       demoHint: null,
       description:
-        "Centro web de control diario en sucursal que reúne captura de cortes y venta por hora, checklist fotográfico de auditoría de limpieza y panel de supervisión desplegado en Cloudflare Workers.",
+        "Centro web de control diario en sucursal que reúne captura de cortes y venta por hora, checklist fotográfico de limpieza y panel de liderazgo para calificar evidencias y emitir dictámenes por turno.",
       stack: ["HTML5", "CSS3", "JavaScript Modular", "PWA", "Supabase", "Cloudflare Workers"],
       gallery: [
         {
@@ -221,29 +169,34 @@ window.PORTFOLIO_DATA = {
           caption: "Pantalla principal de acceso rápido a los módulos de Venta por Hora, Auditoría de Limpieza, dinámica de equipo y Panel de Liderazgo con NIP."
         },
         {
+          src: "./assets/projects/hub-panel-lider.png",
+          title: "Panel de Liderazgo — Auditoría de Limpieza",
+          caption: "Dictamen de auditoría por fecha, sucursal y turno con calificación ponderada por área (Bien / Regular / Mal), puntaje final en vivo y revisión de evidencias."
+        },
+        {
           src: "./assets/projects/hub-ventas.png",
           title: "Cortes y Venta por Hora",
           caption: "Control cronológico por turno con registro de monto, responsable, estado (reportado / no reportado) y evidencia fotográfica por franja horaria."
         },
         {
           src: "./assets/projects/hub-limpieza.png",
-          title: "Auditoría Operativa de Limpieza",
-          caption: "Acceso por sucursal y perfil de turno para ejecución guiada de tareas, captura optimizada en cliente y revisión en panel de liderazgo."
+          title: "Acceso a Auditoría Operativa",
+          caption: "Inicio por sucursal y perfil de turno para ejecución guiada de tareas, captura optimizada en cliente y envío directo al panel de liderazgo."
         }
       ],
       caseStudy: {
         role: "Diseño de flujo operativo, desarrollo web y despliegue en edge",
-        status: "Uso interno en sucursal · Galería real con registros ficticios",
+        status: "En uso activo en sucursal · Galería real con registros ficticios",
         privacyNote:
-          "El módulo de venta por hora y limpieza se muestra con la interfaz real alimentada con registros simulados («Operador Demo») sin exponer fotos, montos reales ni credenciales.",
+          "Todos los módulos (incluyendo el dictamen de auditoría) se muestran con la interfaz real alimentada con registros ficticios («Operador Demo») y tarjetas SVG de ejemplo sin exponer fotos ni montos reales.",
         problem:
-          "Los cortes horarios y checklists de limpieza se reportaban manualmente en papel o mensajería, complicando verificar puntualidad y evidencia por turno.",
+          "Los cortes horarios y checklists de limpieza se reportaban manualmente en papel o mensajería, complicando verificar puntualidad, evidencia fotográfica y calificaciones por turno.",
         solution:
-          "Implementé una PWA ligera servida en Cloudflare Workers con Supabase como backend, agrupando cortes horarios, auditoría fotográfica de limpieza y panel de supervisión.",
+          "Implementé una PWA ligera servida en Cloudflare Workers con Supabase como backend, integrando captura de ventas por hora, auditoría fotográfica de limpieza y un panel de liderazgo para revisar y calificar cada área.",
         highlights: [
+          "Panel de liderazgo protegido con NIP para calificar cada área (100% / 50% / 0%) y calcular dictamen final automáticamente.",
           "Control por franja horaria (T1, T2, T3) con detección automática de fecha operativa nocturna.",
           "Compresión y procesamiento de imágenes WebP del lado del cliente antes de subir.",
-          "Separación entre vista operativa de empleados y panel de liderazgo protegido con NIP.",
           "Despliegue estático ultrarrápido en Cloudflare Workers."
         ]
       }
@@ -259,11 +212,11 @@ window.PORTFOLIO_DATA = {
       org: "Ciber i24h",
       bullets: [
         "Liderazgo y supervisión integral de sucursales: turnos, atención a usuarios y cumplimiento administrativo.",
-        "Diseño y despliegue de OpsControl y Hub Operativo para registro de ventas por hora, horarios y auditoría de tickets.",
-        "Desarrollo de sistema digital de inspección, limpieza y mantenimiento por turno con trazabilidad operativa.",
-        "Digitalización de reportes ejecutivos y soporte correctivo en redes locales y estaciones de trabajo."
+        "Diseño y despliegue del Hub Operativo web para registro de ventas por hora, control de turnos y reportes ejecutivos.",
+        "Desarrollo de módulo de auditoría de limpieza con evidencias fotográficas y panel de liderazgo para calificar cada área.",
+        "Digitalización de reportes a gerencia y soporte correctivo en redes locales y estaciones de trabajo."
       ],
-      tags: ["OpsControl", "Hub Operativo", "Node.js", "MongoDB", "Cloudflare"]
+      tags: ["Hub Operativo", "Panel de Liderazgo", "Supabase", "PWA", "Cloudflare"]
     },
     {
       period: "Feb 2025 – Ene 2026",
