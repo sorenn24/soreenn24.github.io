@@ -1,317 +1,316 @@
 /* ==========================================================================
-   Orquestación principal — Portafolio Soren Villagomez
+   Orquestación principal — Soren Villagomez
+   Tema dark-first + floating glass navbar + carrusel 3D + modal controlado
    ========================================================================== */
 
 (function () {
   const DATA = window.PORTFOLIO_DATA;
   const SANDBOXES = window.PORTFOLIO_SANDBOXES;
-  let activeProjectId = DATA.projects[0].id;
-  let lastFocusedBeforeModal = null;
+  let activeIndex = 0;
+  let activeModalTab = "demo";
+  let lastFocused = null;
+  let carouselApi = null;
 
-  /* 1. Tema claro / oscuro persistente (claro editorial por defecto) */
+  /* 1. Tema dark-first con toggle persistente */
   function initTheme() {
     const html = document.documentElement;
     const btn = document.getElementById("theme-toggle");
-    const label = document.getElementById("theme-label");
-
-    const saved = localStorage.getItem("sv-theme");
-    const initial = saved === "dark" ? "dark" : "light";
-    applyTheme(initial);
+    const saved = localStorage.getItem("sv-theme-v2");
+    if (saved === "light") {
+      html.classList.remove("dark");
+    } else {
+      html.classList.add("dark");
+    }
 
     btn.addEventListener("click", () => {
-      const next = html.getAttribute("data-theme") === "dark" ? "light" : "dark";
-      applyTheme(next);
-      localStorage.setItem("sv-theme", next);
+      const isDark = html.classList.toggle("dark");
+      localStorage.setItem("sv-theme-v2", isDark ? "dark" : "light");
     });
-
-    function applyTheme(theme) {
-      html.setAttribute("data-theme", theme);
-      label.textContent = theme === "dark" ? "CLARO" : "OSCURO";
-      btn.setAttribute(
-        "aria-label",
-        theme === "dark" ? "Cambiar a modo claro" : "Cambiar a modo oscuro"
-      );
-    }
   }
 
-  /* 2. Reloj local de Monterrey */
-  function initClock() {
-    const clock = document.getElementById("mty-clock");
-    const clockMobile = document.getElementById("mty-clock-mobile");
-
-    const update = () => {
-      const fmt = new Intl.DateTimeFormat("es-MX", {
-        timeZone: DATA.profile.timezone,
-        hour: "2-digit",
-        minute: "2-digit",
-        hour12: false
-      });
-      const text = `${fmt.format(new Date())} MTY`;
-      if (clock) clock.textContent = text;
-      if (clockMobile) clockMobile.textContent = text;
+  /* 2. Header que se transforma en pill flotante al hacer scroll */
+  function initHeaderScroll() {
+    const header = document.getElementById("header");
+    const onScroll = () => {
+      header.classList.toggle("is-scrolled", window.scrollY > 24);
     };
-
-    update();
-    setInterval(update, 30000);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
   }
 
   /* 3. Menú móvil */
   function initMobileMenu() {
-    const toggle = document.getElementById("menu-toggle");
+    const btn = document.getElementById("mobile-menu-button");
     const menu = document.getElementById("mobile-menu");
-    if (!toggle || !menu) return;
+    if (!btn || !menu) return;
 
     const close = () => {
-      toggle.setAttribute("aria-expanded", "false");
       menu.hidden = true;
+      btn.setAttribute("aria-expanded", "false");
     };
 
-    toggle.addEventListener("click", () => {
-      const expanded = toggle.getAttribute("aria-expanded") === "true";
-      toggle.setAttribute("aria-expanded", String(!expanded));
-      menu.hidden = expanded;
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const willOpen = menu.hidden;
+      menu.hidden = !willOpen;
+      btn.setAttribute("aria-expanded", String(willOpen));
     });
 
     menu.querySelectorAll("a").forEach((a) => a.addEventListener("click", close));
+    document.addEventListener("click", (e) => {
+      if (!menu.hidden && !menu.contains(e.target) && !btn.contains(e.target)) {
+        close();
+      }
+    });
   }
 
-  /* 4. Render del workbench de proyectos */
-  function renderProjectIndex() {
-    const tablist = document.getElementById("project-tablist");
-    if (!tablist) return;
+  /* 4. Animación de entrada por palabras en Hero (nunca parte palabras en móvil) */
+  function initHeroWords() {
+    let delay = 0.04;
+    document.querySelectorAll("[data-animate-words]").forEach((el) => {
+      const words = el.textContent.trim().split(/\s+/);
+      el.innerHTML = words
+        .map((w) => {
+          const d = delay.toFixed(2);
+          delay += 0.055;
+          return `<span class="word-anim" style="animation-delay:${d}s">${w}</span>`;
+        })
+        .join(" ");
+    });
+  }
 
-    tablist.innerHTML = DATA.projects
+  /* 5. Skills grid */
+  function renderSkills() {
+    const grid = document.getElementById("skills-grid");
+    if (!grid) return;
+    grid.innerHTML = DATA.skills
       .map(
-        (p) => `
-        <button
-          type="button"
-          class="index-tab ${p.id === activeProjectId ? "is-active" : ""}"
-          role="tab"
-          aria-selected="${p.id === activeProjectId}"
-          data-project-id="${p.id}"
-        >
-          <span class="tab-top">
-            <span class="tab-num mono-text">${p.num}</span>
-            <span class="tab-year mono-text">${p.year}</span>
-          </span>
-          <span class="tab-title">${p.title}</span>
-          <span class="tab-context">${p.context}</span>
-          <span class="tab-tag">● ${p.badge}</span>
-        </button>`
+        (s) => `
+        <div class="glass-pill skill-pill">
+          <span class="skill-icon" aria-hidden="true">${s.svg}</span>
+          <span>${s.name}</span>
+        </div>`
       )
       .join("");
-
-    tablist.querySelectorAll("[data-project-id]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const nextId = btn.getAttribute("data-project-id");
-        if (nextId !== activeProjectId) {
-          selectProject(nextId);
-        }
-      });
-    });
   }
 
-  function selectProject(projectId, immediate = false) {
-    activeProjectId = projectId;
-    const project = DATA.projects.find((p) => p.id === projectId);
-    if (!project) return;
+  /* 6. Actualizar info de proyecto bajo el carrusel 3D */
+  function updateProjectInfo(idx, immediate = false) {
+    activeIndex = idx;
+    const p = DATA.projects[idx];
+    const info = document.getElementById("gl-info");
+    const titleEl = document.getElementById("project-title");
+    const descEl = document.getElementById("project-desc");
+    const tagsEl = document.getElementById("project-tags");
+    const counterEl = document.getElementById("carousel-counter");
 
-    document.querySelectorAll(".index-tab").forEach((tab) => {
-      const isActive = tab.getAttribute("data-project-id") === projectId;
-      tab.classList.toggle("is-active", isActive);
-      tab.setAttribute("aria-selected", String(isActive));
-    });
-
-    const urlEl = document.getElementById("sandbox-url");
-    const stackEl = document.getElementById("preview-stack");
-    const summaryEl = document.getElementById("preview-summary");
-    const viewport = document.getElementById("sandbox-viewport");
-
-    const mount = () => {
-      urlEl.textContent = project.sandboxUrl;
-      stackEl.textContent = project.stack.slice(0, 6).join(" · ");
-      summaryEl.textContent = project.summary;
-      SANDBOXES.render(project.id, viewport);
-      viewport.classList.remove("is-swapping");
+    const apply = () => {
+      titleEl.textContent = p.title;
+      descEl.textContent = p.description;
+      tagsEl.innerHTML = p.stack
+        .slice(0, 6)
+        .map((t) => `<span class="glass-pill tech-pill">${t}</span>`)
+        .join("");
+      counterEl.textContent = `${idx + 1} / ${DATA.projects.length}`;
+      info.classList.remove("is-swapping");
     };
 
     if (immediate) {
-      mount();
+      apply();
     } else {
-      viewport.classList.add("is-swapping");
-      setTimeout(mount, 130);
+      info.classList.add("is-swapping");
+      setTimeout(apply, 140);
     }
   }
 
-  /* 5. Drawer de Caso de Estudio */
-  function initCaseStudyDrawer() {
-    const modal = document.getElementById("case-modal");
-    const backdrop = document.getElementById("drawer-backdrop");
-    const closeBtn = document.getElementById("drawer-close");
-    const openBtn = document.getElementById("open-case-btn");
-    const body = document.getElementById("drawer-body");
-    const kicker = document.getElementById("drawer-kicker");
+  /* 7. Inicializar carrusel 3D */
+  function initProjectsCarousel() {
+    const stage = document.getElementById("gl-stage");
+    updateProjectInfo(0, true);
 
-    const open = () => {
-      const project = DATA.projects.find((p) => p.id === activeProjectId);
-      if (!project) return;
+    if (window.PORTFOLIO_CAROUSEL && stage) {
+      carouselApi = window.PORTFOLIO_CAROUSEL.init(stage, DATA.projects, (idx) => {
+        if (idx !== activeIndex) updateProjectInfo(idx);
+      });
+    }
 
-      lastFocusedBeforeModal = document.activeElement;
-      kicker.textContent = `CASO DE ESTUDIO · ${project.num} / ${project.year}`;
+    document.getElementById("carousel-prev").addEventListener("click", () => {
+      if (carouselApi) carouselApi.prev();
+    });
+    document.getElementById("carousel-next").addEventListener("click", () => {
+      if (carouselApi) carouselApi.next();
+    });
+  }
 
-      body.innerHTML = `
-        <h3 class="drawer-title" id="drawer-title">${project.title}</h3>
-        <p class="drawer-subtitle">${project.caseStudy.role} — ${project.caseStudy.status}</p>
+  /* 8. Modal de Vista Controlada (Demo interactiva + Caso de estudio) */
+  function initSandboxModal() {
+    const modal = document.getElementById("sandbox-modal");
+    const backdrop = document.getElementById("modal-backdrop");
+    const closeBtn = document.getElementById("modal-close");
+    const titleEl = document.getElementById("modal-title");
+    const bodyEl = document.getElementById("modal-body");
+    const tabs = modal.querySelectorAll("[data-modal-tab]");
 
-        <div class="drawer-privacy">
-          <span class="mono-text">POLÍTICA DE VISTA CONTROLADA</span>
-          ${project.caseStudy.privacyNote}
-        </div>
+    function renderModalContent() {
+      const p = DATA.projects[activeIndex];
+      titleEl.textContent = p.title;
 
-        <div class="drawer-section">
-          <span class="mono-text">EL PROBLEMA</span>
-          <p>${project.caseStudy.problem}</p>
-        </div>
+      tabs.forEach((tab) => {
+        const isActive = tab.getAttribute("data-modal-tab") === activeModalTab;
+        tab.classList.toggle("is-active", isActive);
+        tab.setAttribute("aria-selected", String(isActive));
+      });
 
-        <div class="drawer-section">
-          <span class="mono-text">LA SOLUCIÓN</span>
-          <p>${project.caseStudy.solution}</p>
-        </div>
-
-        <div class="drawer-section">
-          <span class="mono-text">ASPECTOS TÉCNICOS CLAVE</span>
-          <ul class="drawer-list">
-            ${project.caseStudy.highlights.map((h) => `<li>${h}</li>`).join("")}
-          </ul>
-        </div>
-
-        <div class="drawer-section">
-          <span class="mono-text">STACK COMPLETO</span>
-          <div class="drawer-tags">
-            ${project.stack.map((t) => `<span class="tag">${t}</span>`).join("")}
+      if (activeModalTab === "demo") {
+        bodyEl.innerHTML = `<div id="modal-sandbox-mount"></div>`;
+        const mount = document.getElementById("modal-sandbox-mount");
+        SANDBOXES.render(p.id, mount);
+      } else {
+        bodyEl.innerHTML = `
+          <div class="case-privacy">
+            <span>POLÍTICA DE VISTA CONTROLADA</span>
+            ${p.caseStudy.privacyNote}
           </div>
-        </div>
-      `;
 
+          <div class="case-grid">
+            <div class="case-box">
+              <span class="case-label">EL PROBLEMA</span>
+              <p>${p.caseStudy.problem}</p>
+            </div>
+            <div class="case-box">
+              <span class="case-label">LA SOLUCIÓN</span>
+              <p>${p.caseStudy.solution}</p>
+            </div>
+          </div>
+
+          <div class="case-box" style="margin-bottom:16px;">
+            <span class="case-label">ASPECTOS TÉCNICOS CLAVE</span>
+            <ul class="case-list">
+              ${p.caseStudy.highlights.map((h) => `<li>${h}</li>`).join("")}
+            </ul>
+          </div>
+
+          <div class="case-box">
+            <span class="case-label">STACK COMPLETO · ${p.year}</span>
+            <div class="case-tags">
+              ${p.stack.map((t) => `<span class="mini-tag">${t}</span>`).join("")}
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    function open(tab) {
+      activeModalTab = tab || "demo";
+      lastFocused = document.activeElement;
+      renderModalContent();
       modal.hidden = false;
       document.body.style.overflow = "hidden";
       closeBtn.focus();
-    };
+    }
 
-    const close = () => {
+    function close() {
       if (modal.hidden) return;
       modal.hidden = true;
       document.body.style.overflow = "";
-      if (lastFocusedBeforeModal && typeof lastFocusedBeforeModal.focus === "function") {
-        lastFocusedBeforeModal.focus();
-      }
-    };
+      if (lastFocused && typeof lastFocused.focus === "function") lastFocused.focus();
+    }
 
-    openBtn.addEventListener("click", open);
+    document.getElementById("open-demo-btn").addEventListener("click", () => open("demo"));
+    document.getElementById("open-case-btn").addEventListener("click", () => open("case"));
     closeBtn.addEventListener("click", close);
     backdrop.addEventListener("click", close);
+
+    tabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        activeModalTab = tab.getAttribute("data-modal-tab");
+        renderModalContent();
+      });
+    });
+
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape" && !modal.hidden) close();
     });
   }
 
-  /* 6. Render de Trayectoria, Educación, Idiomas y Capacidades */
-  function renderStaticSections() {
-    const expLedger = document.getElementById("experience-ledger");
-    if (expLedger) {
-      expLedger.innerHTML = DATA.experience
+  /* 9. Trayectoria, Educación e Idiomas */
+  function renderProfileSections() {
+    const timeline = document.getElementById("timeline-list");
+    if (timeline) {
+      timeline.innerHTML = DATA.experience
         .map(
           (item) => `
-          <article class="ledger-row reveal">
-            <div class="ledger-period">
-              <span class="ledger-dates mono-text">${item.period}</span>
-              <span class="ledger-duration mono-text">${item.duration}</span>
+          <article class="timeline-item ${item.current ? "is-current" : ""}">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <div class="timeline-meta">
+              <span class="timeline-period">${item.period}</span>
+              <span>·</span>
+              <span>${item.duration}</span>
             </div>
-            <div>
-              <h3 class="ledger-role">${item.role}</h3>
-              <div class="ledger-org">${item.org}</div>
-              <ul class="ledger-desc">
-                ${item.bullets.map((b) => `<li>${b}</li>`).join("")}
-              </ul>
-            </div>
-            <div class="ledger-tags">
-              ${item.tags.map((t) => `<span class="tag">${t}</span>`).join("")}
+            <h3 class="timeline-role">${item.role}</h3>
+            <div class="timeline-org">${item.org}</div>
+            <ul class="timeline-bullets">
+              ${item.bullets.map((b) => `<li>${b}</li>`).join("")}
+            </ul>
+            <div class="timeline-tags">
+              ${item.tags.map((t) => `<span class="mini-tag">${t}</span>`).join("")}
             </div>
           </article>`
         )
         .join("");
     }
 
-    const eduList = document.getElementById("education-list");
-    if (eduList) {
-      eduList.innerHTML = DATA.education
+    const edu = document.getElementById("education-list");
+    if (edu) {
+      edu.innerHTML = DATA.education
         .map(
           (e) => `
-          <div class="edu-item">
-            <span class="edu-period mono-text">${e.period}</span>
-            <h3 class="edu-title">${e.title}</h3>
+          <div>
+            <span class="edu-period">${e.period}</span>
+            <h4 class="edu-title">${e.title}</h4>
             <div class="edu-school">${e.school}</div>
           </div>`
         )
         .join("");
     }
 
-    const langList = document.getElementById("languages-list");
-    if (langList) {
-      langList.innerHTML = DATA.languages
-        .map(
-          (l) => `
-          <div class="lang-row">
-            <strong>${l.name}</strong>
-            <span class="lang-level">${l.level}</span>
-          </div>`
-        )
-        .join("");
-    }
-
-    const capGrid = document.getElementById("capabilities-grid");
-    if (capGrid) {
-      capGrid.innerHTML = DATA.capabilities
-        .map(
-          (c) => `
-          <article class="matrix-col reveal">
-            <span class="matrix-idx mono-text">${c.index}</span>
-            <h3 class="matrix-title">${c.title}</h3>
-            <ul class="matrix-items">
-              ${c.items.map((i) => `<li>${i}</li>`).join("")}
-            </ul>
-          </article>`
-        )
+    const langs = document.getElementById("languages-pills");
+    if (langs) {
+      langs.innerHTML = DATA.languages
+        .map((l) => `<span class="glass-pill lang-pill"><strong>${l.name}</strong> · ${l.level}</span>`)
         .join("");
     }
   }
 
-  /* 7. Copiar correo en un clic */
+  /* 10. Copiar correo (Hero + Contacto) */
   function initCopyEmail() {
-    const btn = document.getElementById("copy-email-btn");
-    const label = document.getElementById("copy-email-label");
-    if (!btn || !label) return;
+    const bind = (btnId, labelId, original) => {
+      const btn = document.getElementById(btnId);
+      const label = document.getElementById(labelId);
+      if (!btn || !label) return;
+      btn.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(DATA.profile.email);
+        } catch {
+          const ta = document.createElement("textarea");
+          ta.value = DATA.profile.email;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          ta.remove();
+        }
+        label.textContent = "Correo copiado ✓";
+        setTimeout(() => {
+          label.textContent = original;
+        }, 2000);
+      });
+    };
 
-    btn.addEventListener("click", async () => {
-      try {
-        await navigator.clipboard.writeText(DATA.profile.email);
-        label.textContent = "Correo copiado ✓";
-      } catch {
-        const temp = document.createElement("textarea");
-        temp.value = DATA.profile.email;
-        document.body.appendChild(temp);
-        temp.select();
-        document.execCommand("copy");
-        temp.remove();
-        label.textContent = "Correo copiado ✓";
-      }
-      setTimeout(() => {
-        label.textContent = "Copiar correo";
-      }, 2200);
-    });
+    bind("hero-copy-email", "hero-email-label", DATA.profile.email);
+    bind("contact-copy-email", "contact-email-label", DATA.profile.email);
   }
 
-  /* 8. Scroll reveal + estado activo en navegación */
+  /* 11. Scroll reveal & link activo */
   function initObservers() {
     const reveals = document.querySelectorAll(".reveal");
     if ("IntersectionObserver" in window) {
@@ -324,43 +323,44 @@
             }
           });
         },
-        { threshold: 0.12 }
+        { threshold: 0.1 }
       );
       reveals.forEach((el) => revObs.observe(el));
 
-      const sections = document.querySelectorAll("main section[id]");
-      const navLinks = document.querySelectorAll(".site-nav .nav-link");
-      const navObs = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              const id = entry.target.getAttribute("id");
-              navLinks.forEach((link) => {
-                link.classList.toggle("is-active", link.getAttribute("href") === `#${id}`);
-              });
-            }
-          });
-        },
-        { rootMargin: "-35% 0px -55% 0px" }
-      );
-      sections.forEach((s) => navObs.observe(s));
+      const sections = Array.from(document.querySelectorAll("main section[id]"));
+      const navLinks = Array.from(document.querySelectorAll(".header-nav .nav-link"));
+      const updateActiveNav = () => {
+        const marker = window.scrollY + window.innerHeight * 0.35;
+        let currentId = sections[0] ? sections[0].id : "";
+        for (const sec of sections) {
+          if (sec.offsetTop <= marker) currentId = sec.id;
+        }
+        if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 40 && sections.length) {
+          currentId = sections[sections.length - 1].id;
+        }
+        navLinks.forEach((a) => {
+          a.classList.toggle("is-active", a.getAttribute("href") === `#${currentId}`);
+        });
+      };
+      updateActiveNav();
+      window.addEventListener("scroll", updateActiveNav, { passive: true });
     } else {
       reveals.forEach((el) => el.classList.add("is-visible"));
     }
   }
 
-  /* Inicialización */
   document.addEventListener("DOMContentLoaded", () => {
-    const yearEl = document.getElementById("current-year");
-    if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+    const y = document.getElementById("current-year");
+    if (y) y.textContent = String(new Date().getFullYear());
 
     initTheme();
-    initClock();
+    initHeaderScroll();
     initMobileMenu();
-    renderProjectIndex();
-    selectProject(activeProjectId, true);
-    initCaseStudyDrawer();
-    renderStaticSections();
+    initHeroWords();
+    renderSkills();
+    initProjectsCarousel();
+    initSandboxModal();
+    renderProfileSections();
     initCopyEmail();
     initObservers();
   });

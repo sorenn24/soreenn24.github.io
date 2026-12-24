@@ -1,30 +1,25 @@
 # Portafolio — Soren Villagomez (`sorenn24`)
 
-Portafolio web minimalista de estilo editorial suizo, hecho en **HTML, CSS y JavaScript puro** (sin paso de compilación), listo para publicarse en **GitHub Pages**.
+Portafolio personal en **HTML, CSS, JavaScript y Three.js (WebGL)** sin paso de compilación, listo para **GitHub Pages**.
 
-## Características principales
-- **Vistas controladas interactivas** con datos 100% ficticios para proteger información real de clientes y operación:
-  1. `01` **Sistema POS e Inventario** (búsqueda, escaneo simulado de código, carrito interactivo, modo offline-first y cobro simulado).
-  2. `02` **OpsControl — Ventas por Hora** (selector de sucursal y turno, gráfica horaria clicable, KPIs dinámicos y auditoría de tickets).
-  3. `03` **Control de Limpieza e Inspección** (cambio entre Vista Empleado y Vista Líder, checklist con progreso en tiempo real y revisión de evidencia).
-- **Trayectoria completa** incluyendo **Ciber i24h**, **Bosch Rexroth** y las prácticas de sistemas en la **Torre Administrativa de Santa Catarina** (soporte TI, cableado, CCTV y sistema de inventarios).
-- **Tema claro archival** por defecto y **modo estudio oscuro** persistente.
-- **Rutas relativas (`./`)** y scripts diferidos clásicos: funciona en cualquier subruta de GitHub Pages e incluso abriendo `index.html` directamente.
+## Características
+- **Tema oscuro cálido por defecto** (`#111010`) con interruptor a **modo claro papel** (`#f3f1ed`) y acento bermellón (`#f23a00`).
+- **Navbar flotante reactiva** que se transforma en una cápsula de cristal al hacer scroll.
+- **Chips `.glass-pill` especulares** con 12 iconos SVG de marca a color.
+- **Carrusel 3D WebGL con Three.js** (shader GLSL con ondas y aberración cromática al arrastrar + mockups UI de alta resolución generados en canvas con datos ficticios + fallback CSS 3D).
+- **Modal de vista controlada** con dos pestañas por proyecto: **Demo interactiva** (POS offline-first, OpsControl ventas por hora y Control de Limpieza por turno) y **Caso de estudio**.
+- **Trayectoria completa** incluyendo **Ciber i24h**, **Bosch Rexroth** y las prácticas de sistemas en la **Torre Administrativa de Santa Catarina** (soporte TI, cableado estructurado, CCTV y sistema de inventarios).
 
 ## Estructura
 ```text
-├── index.html          # Estructura semántica y SEO
-├── css/styles.css      # Tokens de diseño, retícula editorial y sandboxes
+├── index.html          # Estructura semántica y modal
+├── css/styles.css      # Sistema visual dark/light, glass-pill, timeline y sandboxes
 └── js/
-    ├── data.js         # Contenido editable y datasets ficticios
-    ├── sandboxes.js    # Lógica interactiva de las 3 vistas controladas
-    └── main.js         # Tema, reloj Monterrey, drawer de caso de estudio y navegación
+    ├── data.js         # Perfil, skills, proyectos, trayectoria y datos ficticios
+    ├── carousel3d.js   # Mockups canvas 1200×760 y carrusel WebGL 3D (Three.js)
+    ├── sandboxes.js    # Simuladores interactivos de los 3 sistemas
+    └── main.js         # Tema, navbar scroll, modal, copia de correo y animaciones
 ```
 
-## Cómo editar contenido
-Todo el texto de proyectos, experiencia, educación, idiomas, capacidades y datos de prueba vive en `js/data.js`.
-
 ## Publicación en GitHub Pages
-- Para la URL raíz limpia `https://sorenn24.github.io/`, el repositorio debe llamarse **`sorenn24.github.io`** (una sola `e`).
-- También funciona si se publica en tu repositorio actual `soreenn24.github.io` (`https://sorenn24.github.io/soreenn24.github.io/`) porque todas las rutas son relativas.
-- En GitHub: **Settings → Pages → Build and deployment → Source: Deploy from a branch (`main` / `/ (root)`)**.
+Publicado en **`sorenn24/soreenn24.github.io`** (`main`): https://sorenn24.github.io/soreenn24.github.io/

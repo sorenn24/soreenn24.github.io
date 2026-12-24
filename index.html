@@ -1,373 +1,325 @@
 <!DOCTYPE html>
-<html lang="es" data-theme="light">
+<html lang="es" class="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Portafolio de Soren Villagomez — Ingeniero en Desarrollo y Gestión de Software. Aplicaciones web operativas, automatización de procesos y análisis de datos.">
+  <meta name="description" content="Portafolio de Soren Villagomez — Desarrollador Full Stack e Ingeniero en Desarrollo y Gestión de Software desde Santa Catarina, Nuevo León.">
   <meta name="author" content="Soren Villagomez">
-  <meta property="og:title" content="Soren Villagomez — Ingeniería Web, Automatización y Datos">
-  <meta property="og:description" content="Portafolio editorial con vistas controladas interactivas de sistemas reales en producción: POS e inventario, dashboard de ventas por hora y control operativo.">
+  <meta property="og:title" content="Soren Villagomez — Desarrollador Full Stack">
+  <meta property="og:description" content="Aplicaciones web operativas, sistemas POS offline-first, tableros de ventas y automatización con vistas controladas interactivas.">
   <meta property="og:type" content="website">
-  <title>Soren Villagomez — Ingeniería Web &amp; Sistemas</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23121211'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-size='30' fill='%23F6F5F1'%3ESV%3C/text%3E%3C/svg%3E">
+  <title>Soren Villagomez — Desarrollador Full Stack</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%23111010'/%3E%3Ccircle cx='32' cy='32' r='28' fill='none' stroke='%23f23a00' stroke-width='2.5'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='700' font-size='22' fill='%23f0eeea'%3ESV%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Onest:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./css/styles.css">
 </head>
 <body>
-  <a href="#contenido" class="skip-link">Saltar al contenido principal</a>
+  <a href="#contenido" class="skip-link">Saltar al contenido</a>
 
-  <!-- Header editorial fijo -->
-  <header class="site-header" id="site-header">
-    <div class="container header-inner">
-      <a href="#inicio" class="brand" aria-label="Soren Villagomez — Inicio">
-        <span class="brand-mark" aria-hidden="true">SV</span>
-        <span class="brand-name">Soren Villagomez</span>
+  <!-- Navbar flotante que se transforma en pill de cristal al hacer scroll -->
+  <header id="header" class="site-header">
+    <div class="header-inner">
+      <a href="#inicio" class="header-avatar" aria-label="Soren Villagomez — Inicio">
+        <span class="avatar-ring">SV</span>
       </a>
 
-      <nav class="site-nav" aria-label="Navegación principal">
-        <a href="#proyectos" class="nav-link"><span class="mono-idx">01</span> Proyectos</a>
-        <a href="#trayectoria" class="nav-link"><span class="mono-idx">02</span> Trayectoria</a>
-        <a href="#capacidades" class="nav-link"><span class="mono-idx">03</span> Capacidades</a>
-        <a href="#contacto" class="nav-link"><span class="mono-idx">04</span> Contacto</a>
+      <nav class="header-nav" aria-label="Navegación principal">
+        <a href="#inicio" class="nav-link">Inicio</a>
+        <a href="#skills" class="nav-link">Skills</a>
+        <a href="#proyectos" class="nav-link">Proyectos</a>
+        <a href="#trayectoria" class="nav-link">Trayectoria</a>
+        <a href="#sobre-mi" class="nav-link">Sobre mí</a>
+        <a href="#contacto" class="nav-link">Contacto</a>
       </nav>
 
-      <div class="header-meta">
-        <div class="live-clock" title="Hora local en Monterrey, N.L.">
-          <span class="status-dot" aria-hidden="true"></span>
-          <span class="mono-text" id="mty-clock">--:-- CST</span>
-        </div>
-
-        <button
-          type="button"
-          class="theme-toggle"
-          id="theme-toggle"
-          aria-label="Cambiar entre modo claro y modo oscuro"
-          title="Cambiar tema"
-        >
-          <span class="theme-label mono-text" id="theme-label">OSCURO</span>
+      <div class="header-actions">
+        <button type="button" id="theme-toggle" class="icon-btn" aria-label="Cambiar tema" title="Cambiar entre tema claro y oscuro">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
         </button>
 
-        <button
-          type="button"
-          class="menu-toggle"
-          id="menu-toggle"
-          aria-expanded="false"
-          aria-controls="mobile-menu"
-          aria-label="Abrir menú de navegación"
-        >
-          <span class="menu-line"></span>
-          <span class="menu-line"></span>
+        <button type="button" id="mobile-menu-button" class="icon-btn mobile-only" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="mobile-menu">
+          <svg class="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16"></path>
+          </svg>
         </button>
-      </div>
-    </div>
-
-    <div class="mobile-menu" id="mobile-menu" hidden>
-      <div class="container mobile-menu-inner">
-        <a href="#proyectos" class="mobile-link"><span class="mono-idx">01</span> Proyectos</a>
-        <a href="#trayectoria" class="mobile-link"><span class="mono-idx">02</span> Trayectoria</a>
-        <a href="#capacidades" class="mobile-link"><span class="mono-idx">03</span> Capacidades</a>
-        <a href="#contacto" class="mobile-link"><span class="mono-idx">04</span> Contacto</a>
-        <div class="mobile-meta mono-text">
-          <span>Santa Catarina, N.L., México</span>
-          <span id="mty-clock-mobile">--:--</span>
-        </div>
       </div>
     </div>
   </header>
 
-  <main id="contenido">
-    <!-- Hero editorial asimétrico -->
-    <section class="hero" id="inicio">
-      <div class="container hero-grid">
-        <div class="hero-main reveal">
-          <div class="hero-kicker mono-text">
-            <span class="kicker-dot" aria-hidden="true"></span>
-            <span>INGENIERÍA EN DESARROLLO Y GESTIÓN DE SOFTWARE · EDICIÓN 2026</span>
-          </div>
+  <!-- Dropdown móvil -->
+  <nav id="mobile-menu" class="mobile-menu" aria-label="Menú móvil" hidden>
+    <a href="#inicio" class="mobile-link">Inicio</a>
+    <a href="#skills" class="mobile-link">Skills</a>
+    <a href="#proyectos" class="mobile-link">Proyectos</a>
+    <a href="#trayectoria" class="mobile-link">Trayectoria</a>
+    <a href="#sobre-mi" class="mobile-link">Sobre mí</a>
+    <a href="#contacto" class="mobile-link">Contacto</a>
+  </nav>
 
-          <h1 class="hero-title">
-            Software web que ordena operaciones
-            <em>reales</em> y datos críticos.
-          </h1>
+  <main id="contenido" class="main-wrap">
+    <!-- 1. Hero -->
+    <section id="inicio" class="hero section-narrow">
+      <h1 class="hero-h1" data-animate-words>¡Hola! Soy Soren Villagomez</h1>
+      <h2 class="hero-h2" data-animate-words>Desarrollador Full Stack</h2>
 
-          <p class="hero-lead">
-            Diseño y construyo plataformas web a la medida, herramientas de punto de venta,
-            tableros ejecutivos y flujos de automatización. Cada sistema presentado aquí
-            corre mediante una <strong>vista controlada</strong> con datos ficticios para
-            proteger la privacidad operativa.
-          </p>
+      <p class="hero-bio hero-fade">
+        Ingeniero en Desarrollo y Gestión de Software.
+        <strong>Desde Santa Catarina, Nuevo León.</strong>
+        Especializado en aplicaciones web operativas, automatización de procesos y análisis de datos.
+      </p>
 
-          <div class="hero-actions">
-            <a href="#proyectos" class="btn btn-primary">
-              <span>Explorar vistas controladas</span>
-              <span class="btn-arrow" aria-hidden="true">&darr;</span>
-            </a>
-            <a href="https://www.canva.com/d/QsrRHKSRHywgPYZ" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
-              <span>Ver CV completo</span>
-              <span class="btn-arrow" aria-hidden="true">&nearr;</span>
-            </a>
-          </div>
-        </div>
+      <div class="hero-pills hero-fade">
+        <a href="https://www.linkedin.com/in/s-villagomez-245b942a6" target="_blank" rel="noopener noreferrer" class="glass-pill hero-pill">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"></path>
+            <rect x="2" y="9" width="4" height="12"></rect>
+            <circle cx="4" cy="4" r="2"></circle>
+          </svg>
+          <span>LinkedIn</span>
+        </a>
 
-        <aside class="hero-aside reveal" aria-label="Ficha técnica rápida">
-          <dl class="spec-sheet">
-            <div class="spec-row">
-              <dt class="mono-text">UBICACIÓN</dt>
-              <dd>Santa Catarina, N.L., México</dd>
-            </div>
-            <div class="spec-row">
-              <dt class="mono-text">COORDENADAS</dt>
-              <dd class="mono-text">25.6732° N, 100.4581° W</dd>
-            </div>
-            <div class="spec-row">
-              <dt class="mono-text">ENFOQUE</dt>
-              <dd>Web Apps, POS, BI &amp; Automatización</dd>
-            </div>
-            <div class="spec-row">
-              <dt class="mono-text">ESTADO</dt>
-              <dd class="spec-available">
-                <span class="status-dot" aria-hidden="true"></span>
-                Disponible para proyectos &amp; roles Jr./Mid
-              </dd>
-            </div>
-            <div class="spec-row">
-              <dt class="mono-text">SISTEMAS ACTIVOS</dt>
-              <dd class="mono-text">03 en producción · Vista simulada</dd>
-            </div>
-          </dl>
+        <a href="https://github.com/sorenn24" target="_blank" rel="noopener noreferrer" class="glass-pill hero-pill">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+          </svg>
+          <span>GitHub</span>
+        </a>
 
-          <div class="hero-note">
-            <span class="mono-text">NOTA DE PRIVACIDAD</span>
-            <p>
-              Ningún tablero muestra cifras, nombres comerciales ni registros reales.
-              Interactúa libremente con los tres entornos de demostración abajo.
-            </p>
-          </div>
-        </aside>
-      </div>
+        <button type="button" id="hero-copy-email" class="glass-pill hero-pill" title="Copiar correo electrónico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+          </svg>
+          <span id="hero-email-label">srnvillagomez@gmail.com</span>
+        </button>
 
-      <!-- Barra de métricas sobria con filetes -->
-      <div class="container hero-strip">
-        <div class="strip-item">
-          <span class="strip-num mono-text">03</span>
-          <span class="strip-label">Sistemas web en operación real</span>
-        </div>
-        <div class="strip-item">
-          <span class="strip-num mono-text">03</span>
-          <span class="strip-label">Entornos laborales (Operación, Corporativo &amp; TI)</span>
-        </div>
-        <div class="strip-item">
-          <span class="strip-num mono-text">100%</span>
-          <span class="strip-label">Datos simulados en cada vista previa</span>
-        </div>
-        <div class="strip-item">
-          <span class="strip-num mono-text">PWA</span>
-          <span class="strip-label">Arquitecturas offline-first y responsivas</span>
-        </div>
+        <a href="https://www.canva.com/d/QsrRHKSRHywgPYZ" target="_blank" rel="noopener noreferrer" class="glass-pill hero-pill">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"></path>
+          </svg>
+          <span>Ver CV</span>
+        </a>
       </div>
     </section>
 
-    <!-- Sección de Proyectos con Vistas Controladas Interactivas -->
-    <section class="section projects-section" id="proyectos">
-      <div class="container">
-        <div class="section-head reveal">
-          <div class="section-index mono-text">01 / SISTEMAS SELECCIONADOS</div>
-          <div class="section-head-grid">
-            <h2 class="section-title">
-              Tres productos en uso diario, abiertos en <em>modo controlado</em>.
-            </h2>
-            <p class="section-desc">
-              Selecciona cualquier sistema del índice para interactuar con una simulación
-              fiel de su flujo principal: cobro y escaneo en tienda, monitoreo de ventas
-              por hora o verificación de limpieza por turno.
-            </p>
-          </div>
-        </div>
+    <!-- 2. Skills (3 columnas desktop / 2 columnas móvil con iconos a color) -->
+    <section id="skills" class="section section-narrow reveal">
+      <div class="skills-head">
+        <h2 class="section-title">Skills.</h2>
+        <div class="hairline hairline-center" aria-hidden="true"></div>
+      </div>
 
-        <div class="workbench reveal">
-          <!-- Índice lateral interactivo -->
-          <div class="project-index" role="tablist" aria-label="Seleccionar proyecto para vista controlada" id="project-tablist">
-            <!-- Generado dinámicamente por js/main.js -->
-          </div>
-
-          <!-- Escenario de vista controlada (marco de navegador minimalista) -->
-          <div class="preview-stage" id="preview-stage">
-            <div class="browser-chrome">
-              <div class="chrome-left">
-                <span class="chrome-dots" aria-hidden="true">
-                  <i></i><i></i><i></i>
-                </span>
-                <span class="chrome-url mono-text" id="sandbox-url">sandbox://pos-demo.local</span>
-              </div>
-              <div class="chrome-right">
-                <span class="controlled-badge mono-text">
-                  <span class="badge-dot" aria-hidden="true"></span>
-                  VISTA CONTROLADA · DATOS FICTICIOS
-                </span>
-              </div>
-            </div>
-
-            <div class="sandbox-viewport" id="sandbox-viewport" role="tabpanel" aria-live="polite">
-              <!-- Sandbox interactivo inyectado por js/sandboxes.js -->
-            </div>
-
-            <div class="preview-footer" id="preview-footer">
-              <div class="preview-meta">
-                <div class="preview-stack mono-text" id="preview-stack"></div>
-                <p class="preview-summary" id="preview-summary"></p>
-              </div>
-              <button type="button" class="btn btn-primary btn-sm" id="open-case-btn">
-                <span>Ver caso de estudio</span>
-                <span class="btn-arrow" aria-hidden="true">&rarr;</span>
-              </button>
-            </div>
-          </div>
-        </div>
+      <div id="skills-grid" class="skills-grid">
+        <!-- Inyectado desde js/data.js -->
       </div>
     </section>
 
-    <!-- Trayectoria: Experiencia y Educación -->
-    <section class="section trajectory-section" id="trayectoria">
-      <div class="container">
-        <div class="section-head reveal">
-          <div class="section-index mono-text">02 / TRAYECTORIA</div>
-          <div class="section-head-grid">
-            <h2 class="section-title">
-              Del cableado en sitio a la <em>digitalización</em> operativa.
-            </h2>
-            <p class="section-desc">
-              Experiencia combinada en soporte de infraestructura, automatización corporativa,
-              análisis de datos y liderazgo de operación con desarrollo propio.
-            </p>
+    <!-- 3. Proyectos (Carrusel 3D WebGL con ondas + Vistas controladas interactivas) -->
+    <section id="proyectos" class="section section-projects reveal">
+      <div class="section-narrow">
+        <div class="section-head">
+          <div class="section-label-row">
+            <svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="16 18 22 12 16 6"></polyline>
+              <polyline points="8 6 2 12 8 18"></polyline>
+            </svg>
+            <h2 class="section-title">Proyectos.</h2>
           </div>
-        </div>
-
-        <div class="ledger" id="experience-ledger">
-          <!-- Renderizado desde js/data.js -->
-        </div>
-
-        <div class="education-block reveal">
-          <div class="sub-head">
-            <span class="mono-text">FORMACIÓN ACADÉMICA</span>
-            <span class="mono-text">IDIOMAS</span>
-          </div>
-          <div class="edu-lang-grid">
-            <div class="edu-list" id="education-list">
-              <!-- Renderizado desde js/data.js -->
-            </div>
-            <div class="lang-list" id="languages-list">
-              <!-- Renderizado desde js/data.js -->
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Capacidades y Stack (Matriz arquitectónica 4 columnas) -->
-    <section class="section capabilities-section" id="capacidades">
-      <div class="container">
-        <div class="section-head reveal">
-          <div class="section-index mono-text">03 / CAPACIDADES &amp; STACK</div>
-          <div class="section-head-grid">
-            <h2 class="section-title">
-              Herramientas elegidas por <em>mantenibilidad</em>, no por moda.
-            </h2>
-            <p class="section-desc">
-              Sin barras de porcentaje arbitrarias: solo las tecnologías y disciplinas
-              con las que construyo, despliego y mantengo soluciones reales.
-            </p>
-          </div>
-        </div>
-
-        <div class="matrix-grid" id="capabilities-grid">
-          <!-- Renderizado desde js/data.js -->
-        </div>
-      </div>
-    </section>
-
-    <!-- Contacto y Pie editorial -->
-    <section class="section contact-section" id="contacto">
-      <div class="container">
-        <div class="contact-top reveal">
-          <span class="mono-text">04 / CONTACTO</span>
-          <h2 class="contact-title">
-            ¿Necesitas un sistema que <em>funcione</em> en el día a día?
-          </h2>
-          <p class="contact-sub">
-            Disponible para oportunidades en desarrollo web, automatización y análisis de datos,
-            así como proyectos a la medida para negocios y operación.
+          <div class="hairline hairline-left" aria-hidden="true"></div>
+          <p class="projects-note">
+            Sistemas reales en operación presentados en <span class="accent-text">vista controlada</span> con datos ficticios para proteger la privacidad. Arrastra el carrusel o abre cada demo interactiva.
           </p>
         </div>
+      </div>
 
-        <div class="contact-grid reveal">
-          <div class="contact-primary">
-            <span class="mono-text contact-label">CORREO DIRECTO</span>
-            <a href="mailto:srnvillagomez@gmail.com" class="contact-email">srnvillagomez@gmail.com</a>
-            <div class="contact-email-actions">
-              <button type="button" class="btn btn-secondary btn-sm" id="copy-email-btn">
-                <span id="copy-email-label">Copiar correo</span>
-              </button>
-              <a href="tel:+528141082955" class="mono-text contact-phone">+52 81 4108 2955</a>
-            </div>
-          </div>
+      <div class="gl-breakout">
+        <div id="gl-stage" class="gl-stage" role="region" aria-roledescription="carrusel" aria-label="Carrusel 3D de proyectos" tabindex="0">
+          <!-- Canvas WebGL (Three.js) o fallback CSS 3D -->
+        </div>
 
-          <div class="contact-links">
-            <a href="https://github.com/sorenn24" target="_blank" rel="noopener noreferrer" class="ext-link">
-              <span class="mono-idx">GH</span>
-              <span class="ext-title">GitHub</span>
-              <span class="ext-handle mono-text">github.com/sorenn24</span>
-              <span class="ext-arrow" aria-hidden="true">&nearr;</span>
-            </a>
-            <a href="https://www.linkedin.com/in/s-villagomez-245b942a6" target="_blank" rel="noopener noreferrer" class="ext-link">
-              <span class="mono-idx">IN</span>
-              <span class="ext-title">LinkedIn</span>
-              <span class="ext-handle mono-text">s-villagomez</span>
-              <span class="ext-arrow" aria-hidden="true">&nearr;</span>
-            </a>
-            <a href="https://www.canva.com/d/QsrRHKSRHywgPYZ" target="_blank" rel="noopener noreferrer" class="ext-link">
-              <span class="mono-idx">CV</span>
-              <span class="ext-title">Currículum en Canva</span>
-              <span class="ext-handle mono-text">Versión 2026</span>
-              <span class="ext-arrow" aria-hidden="true">&nearr;</span>
-            </a>
+        <div id="gl-info" class="gl-info">
+          <h3 id="project-title" class="project-title"></h3>
+          <p id="project-desc" class="project-desc"></p>
+          <div id="project-tags" class="project-tags"></div>
+
+          <div class="project-ctas">
+            <button type="button" id="open-demo-btn" class="btn-solid-pill">
+              <span>Probar vista interactiva</span>
+              <span aria-hidden="true">&nearr;</span>
+            </button>
+            <button type="button" id="open-case-btn" class="glass-pill btn-case-pill">
+              <span>Caso de estudio</span>
+            </button>
           </div>
+        </div>
+
+        <div class="carousel-controls">
+          <button type="button" id="carousel-prev" class="glass-pill carousel-btn" aria-label="Proyecto anterior">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m15 18-6-6 6-6"></path>
+            </svg>
+          </button>
+          <span id="carousel-counter" class="carousel-counter tabular-nums">1 / 3</span>
+          <button type="button" id="carousel-next" class="glass-pill carousel-btn" aria-label="Siguiente proyecto">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m9 18 6-6-6-6"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Trayectoria (Línea de tiempo minimalista + Educación) -->
+    <section id="trayectoria" class="section section-narrow reveal">
+      <div class="section-head">
+        <div class="section-label-row">
+          <svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="7" width="20" height="14" rx="2"></rect>
+            <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"></path>
+          </svg>
+          <h2 class="section-title">Trayectoria.</h2>
+        </div>
+        <div class="hairline hairline-left" aria-hidden="true"></div>
+      </div>
+
+      <div id="timeline-list" class="timeline-list">
+        <!-- Inyectado desde js/data.js -->
+      </div>
+
+      <div class="edu-compact">
+        <span class="edu-kicker">FORMACIÓN ACADÉMICA</span>
+        <div id="education-list" class="edu-grid">
+          <!-- Inyectado desde js/data.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Sobre mí -->
+    <section id="sobre-mi" class="section section-narrow reveal">
+      <div class="section-head">
+        <div class="section-label-row">
+          <svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="8" r="4"></circle>
+            <path d="M4 20a8 8 0 0 1 16 0"></path>
+          </svg>
+          <h2 class="section-title">Sobre mí.</h2>
+        </div>
+        <div class="hairline hairline-left" aria-hidden="true"></div>
+      </div>
+
+      <div class="about-stack">
+        <div class="about-avatar" aria-hidden="true">
+          <span>SV</span>
+        </div>
+
+        <p class="about-text">
+          Estudié <span class="accent-strong">Ingeniería en Desarrollo y Gestión de Software</span> en la Universidad Tecnológica de Santa Catarina. Disfruto entender cómo funciona una operación en la vida real —desde infraestructura y soporte en sitio hasta reportes gerenciales— para construir herramientas simples que ahorren tiempo y reduzcan errores.
+        </p>
+
+        <p class="about-text">
+          Me especializo en <span class="accent-strong">sistemas web, automatización y análisis de datos</span>. Por respeto a la privacidad de los negocios y equipos con los que colaboro, los proyectos de este portafolio se presentan como <strong>demos controladas con datos ficticios</strong> para que puedas probar cada flujo sin exponer información real.
+        </p>
+
+        <div class="about-langs" id="languages-pills">
+          <!-- Idiomas inyectados desde js/data.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Contacto -->
+    <section id="contacto" class="section section-narrow reveal">
+      <div class="section-head">
+        <div class="section-label-row">
+          <svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+          </svg>
+          <h2 class="section-title">Contacto.</h2>
+        </div>
+        <div class="hairline hairline-left" aria-hidden="true"></div>
+      </div>
+
+      <div class="contact-stack">
+        <div class="contact-item">
+          <h5 class="contact-heading">Correo</h5>
+          <button type="button" id="contact-copy-email" class="contact-value contact-btn" title="Clic para copiar correo">
+            <span id="contact-email-label">srnvillagomez@gmail.com</span>
+          </button>
+          <a href="mailto:srnvillagomez@gmail.com" class="contact-sublink">Enviar correo &nearr;</a>
+        </div>
+
+        <div class="contact-item">
+          <h5 class="contact-heading">Teléfono</h5>
+          <a href="tel:+528141082955" class="contact-value">+52 81 4108 2955</a>
+        </div>
+
+        <div class="contact-item">
+          <h5 class="contact-heading">Ubicación</h5>
+          <span class="contact-value">Santa Catarina, Nuevo León</span>
         </div>
       </div>
     </section>
   </main>
 
+  <!-- Footer -->
   <footer class="site-footer">
-    <div class="container footer-inner">
-      <div class="mono-text">
-        &copy; <span id="current-year">2026</span> SOREN VILLAGOMEZ — HECHO EN HTML, CSS &amp; JS PURO
-      </div>
-      <div class="mono-text footer-right">
-        SANTA CATARINA, N.L. · PRIVACIDAD VERIFICADA
+    <div class="footer-inner">
+      <p class="footer-copy"><span id="current-year">2026</span> Soren Villagomez.</p>
+      <div class="footer-links">
+        <a href="#proyectos">Proyectos</a>
+        <a href="#trayectoria">Trayectoria</a>
+        <a href="#sobre-mi">Sobre mí</a>
+        <a href="#contacto">Contacto</a>
       </div>
     </div>
   </footer>
 
-  <!-- Drawer / Modal de Caso de Estudio -->
-  <div class="drawer-overlay" id="case-modal" role="dialog" aria-modal="true" aria-labelledby="drawer-title" hidden>
-    <div class="drawer-backdrop" id="drawer-backdrop"></div>
-    <div class="drawer-panel" role="document">
-      <div class="drawer-header">
-        <span class="mono-text" id="drawer-kicker">CASO DE ESTUDIO</span>
-        <button type="button" class="drawer-close mono-text" id="drawer-close" aria-label="Cerrar caso de estudio">
-          CERRAR [ESC]
-        </button>
+  <!-- Modal de Vista Controlada (Demo interactiva + Caso de estudio) -->
+  <div id="sandbox-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal-backdrop" id="modal-backdrop"></div>
+    <div class="modal-card" role="document">
+      <div class="modal-head">
+        <div class="modal-head-left">
+          <span class="controlled-badge">
+            <span class="badge-dot" aria-hidden="true"></span>
+            VISTA CONTROLADA · DATOS FICTICIOS
+          </span>
+          <h3 id="modal-title" class="modal-title"></h3>
+        </div>
+
+        <div class="modal-head-right">
+          <div class="modal-tabs" role="tablist" aria-label="Modo de visualización">
+            <button type="button" class="modal-tab is-active" role="tab" aria-selected="true" data-modal-tab="demo">Demo interactiva</button>
+            <button type="button" class="modal-tab" role="tab" aria-selected="false" data-modal-tab="case">Caso de estudio</button>
+          </div>
+          <button type="button" id="modal-close" class="icon-btn modal-close-btn" aria-label="Cerrar ventana">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <path d="M18 6 6 18M6 6l12 12"></path>
+            </svg>
+          </button>
+        </div>
       </div>
-      <div class="drawer-body" id="drawer-body">
-        <!-- Contenido dinámico -->
+
+      <div id="modal-body" class="modal-body">
+        <!-- Demo interactiva o caso de estudio inyectado dinámicamente -->
       </div>
     </div>
   </div>
 
-  <!-- Scripts planos diferidos (compatibles con GitHub Pages y apertura local file://) -->
+  <!-- Three.js global (sin ES modules para máxima compatibilidad) -->
+  <script src="https://cdn.jsdelivr.net/npm/three@0.152.2/build/three.min.js" defer></script>
   <script src="./js/data.js" defer></script>
   <script src="./js/sandboxes.js" defer></script>
+  <script src="./js/carousel3d.js" defer></script>
   <script src="./js/main.js" defer></script>
 </body>
 </html>
