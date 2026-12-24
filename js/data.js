@@ -14,7 +14,7 @@ window.PORTFOLIO_DATA = {
     timezone: "America/Monterrey"
   },
 
-  /* 12 Skills con iconos SVG de marca a color */
+  /* 18 Skills verificadas con iconos SVG de marca a color */
   skills: [
     {
       name: "React",
@@ -29,8 +29,20 @@ window.PORTFOLIO_DATA = {
       svg: `<svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="3.5" fill="#F7DF1E"/><path d="M11.6 16.9c0 1.7-1 2.5-2.5 2.5-1.3 0-2.1-.7-2.5-1.5l1.4-.8c.3.5.5.8 1.1.8.6 0 .9-.2.9-1.1v-5.7h1.6v5.8zm4.3 2.5c-1.6 0-2.7-.8-3.2-1.8l1.4-.8c.4.6.8 1.1 1.7 1.1.7 0 1.2-.4 1.2-.9 0-.6-.5-.8-1.3-1.2l-.4-.2c-1.3-.5-2.1-1.2-2.1-2.6 0-1.3 1-2.3 2.6-2.3 1.1 0 1.9.4 2.5 1.4l-1.3.9c-.3-.5-.6-.7-1.1-.7s-.8.3-.8.7c0 .5.3.7 1.1 1.1l.4.2c1.5.6 2.3 1.3 2.3 2.7 0 1.6-1.2 2.4-2.9 2.4z" fill="#111"/></svg>`
     },
     {
+      name: "Python",
+      svg: `<svg viewBox="0 0 24 24"><path d="M11.9 2C8.3 2 8.5 3.6 8.5 3.6v2.1h3.5v.8H6.1S3 6.2 3 9.9c0 3.7 2.7 3.6 2.7 3.6h1.6v-2s-.1-2.7 2.6-2.7h4.5s2.5 0 2.5-2.4V4.5S17.3 2 11.9 2zm-2 1.6a.8.8 0 1 1 0 1.6.8.8 0 0 1 0-1.6z" fill="#3776AB"/><path d="M12.1 22c3.6 0 3.4-1.6 3.4-1.6v-2.1H12v-.8h5.9s3.1.3 3.1-3.4c0-3.7-2.7-3.6-2.7-3.6h-1.6v2s.1 2.7-2.6 2.7H9.6s-2.5 0-2.5 2.4v1.9S6.7 22 12.1 22zm2-1.6a.8.8 0 1 1 0-1.6.8.8 0 0 1 0 1.6z" fill="#FFD43B"/></svg>`
+    },
+    {
       name: "Node.js",
       svg: `<svg viewBox="0 0 24 24"><path d="M12 2.2 20.5 7v10L12 21.8 3.5 17V7L12 2.2z" fill="#5FA04E"/><path d="M12 5.8 17.4 9v6L12 18.2 6.6 15V9L12 5.8z" fill="#3D7D32"/><text x="12" y="14.6" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="800" font-size="7" fill="#fff">JS</text></svg>`
+    },
+    {
+      name: "Express",
+      svg: `<svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="4" fill="#2A3430" stroke="#6E7D76" stroke-width="1"/><text x="12" y="15.2" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="700" font-size="8.5" fill="#EDF3F0">ex</text></svg>`
+    },
+    {
+      name: "React Native",
+      svg: `<svg viewBox="0 0 24 24" fill="none"><rect x="6.5" y="2" width="11" height="20" rx="2.2" stroke="#61DAFB" stroke-width="1.5"/><circle cx="12" cy="11.5" r="1.4" fill="#61DAFB"/><g stroke="#61DAFB" stroke-width="0.9"><ellipse cx="12" cy="11.5" rx="4.2" ry="1.8"/><ellipse cx="12" cy="11.5" rx="4.2" ry="1.8" transform="rotate(60 12 11.5)"/><ellipse cx="12" cy="11.5" rx="4.2" ry="1.8" transform="rotate(120 12 11.5)"/></g><circle cx="12" cy="18.8" r="0.8" fill="#61DAFB"/></svg>`
     },
     {
       name: "TailwindCSS",
@@ -57,12 +69,33 @@ window.PORTFOLIO_DATA = {
       svg: `<svg viewBox="0 0 24 24"><path d="M3.5 3h17l-1.5 16.5L12 21.5 5 19.5 3.5 3z" fill="#E34F26"/><path d="M12 4.5v15.4l5.6-1.6 1.2-13.8H12z" fill="#EF652A"/><path d="M7.4 7.3h9.2l-.2 2.1H9.6l.2 2h6.4l-.5 5.3-3.7 1-3.7-1-.3-2.9h2.1l.1 1.3 1.9.5 1.9-.5.2-2.2H7.9l-.5-5.6z" fill="#fff"/></svg>`
     },
     {
+      name: "Docker",
+      svg: `<svg viewBox="0 0 24 24"><g fill="#2496ED"><rect x="4" y="10" width="3" height="2.6" rx=".4"/><rect x="7.6" y="10" width="3" height="2.6" rx=".4"/><rect x="11.2" y="10" width="3" height="2.6" rx=".4"/><rect x="7.6" y="6.8" width="3" height="2.6" rx=".4"/><rect x="11.2" y="6.8" width="3" height="2.6" rx=".4"/><path d="M2 13.5h15.2c.9-.1 1.8-.4 2.4-1.2-.5-.8-.4-2 .4-2.5.8.5 1.1 1.4 1 2.3.8-.1 1.5.1 2 .5-.7 1-1.7 1.4-2.9 1.3-.9 3.6-3.9 5.6-8.4 5.6C6.2 19.5 2.5 17.4 2 13.5z"/></g></svg>`
+    },
+    {
+      name: "Git & GitHub",
+      svg: `<svg viewBox="0 0 24 24"><path d="M12 2.3a9.7 9.7 0 0 0-3.1 18.9c.5.1.7-.2.7-.5v-1.8c-2.7.6-3.3-1.2-3.3-1.2-.4-1.1-1.1-1.4-1.1-1.4-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.2-.2-4.5-1.1-4.5-4.9 0-1.1.4-1.9 1-2.6-.1-.3-.4-1.3.1-2.6 0 0 .8-.3 2.7 1a9.3 9.3 0 0 1 4.9 0c1.9-1.3 2.7-1 2.7-1 .5 1.3.2 2.3.1 2.6.6.7 1 1.5 1 2.6 0 3.8-2.3 4.6-4.5 4.9.4.3.7.9.7 1.9v2.7c0 .3.2.6.7.5A9.7 9.7 0 0 0 12 2.3z" fill="currentColor"/></svg>`
+    },
+    {
       name: "Cloudflare",
       svg: `<svg viewBox="0 0 24 24"><path d="M16.9 16.8H6.3a3.3 3.3 0 0 1-.4-6.5 4.9 4.9 0 0 1 9.4-1.2 3.2 3.2 0 0 1 1.6 7.7z" fill="#F38020"/><path d="M19.3 16.8h-2.5a3.2 3.2 0 0 0-.2-6.2 2.6 2.6 0 0 1 3.7 2.4c0 1.4-.4 3.8-1 3.8z" fill="#FAAE40"/></svg>`
     },
     {
       name: "Power Automate",
       svg: `<svg viewBox="0 0 24 24"><path d="M2.5 5.5h9.5l5.5 6.5-5.5 6.5H2.5L8 12 2.5 5.5z" fill="#0066FF"/><path d="M11 5.5h5.5L22 12l-5.5 6.5H11L16.5 12 11 5.5z" fill="#38BDF8" fill-opacity="0.9"/></svg>`
+    },
+    {
+      name: "Excel & VBA",
+      svg: `<svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3" fill="#1D6F42"/><path d="M7.8 8h2.3l1.9 3.1L13.9 8h2.3l-3 4.3 3.1 4.7H14l-2-3.4L10 17H7.7l3.1-4.7L7.8 8z" fill="#fff"/></svg>`
+    }
+  ],
+
+  /* Tecnologías en exploración activa (presentación honesta) */
+  exploring: [
+    {
+      name: "Rust",
+      label: "Explorando actualmente",
+      svg: `<svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.2" stroke="var(--rust-ink)" stroke-width="1.6" stroke-dasharray="2.4 1.6"/><circle cx="12" cy="12" r="6.1" stroke="var(--rust-ink)" stroke-width="1.2"/><text x="12" y="15.2" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="800" font-size="9.5" fill="var(--rust-ink)">R</text></svg>`
     }
   ],
 

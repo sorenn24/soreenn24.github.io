@@ -19,17 +19,17 @@
   }
 
   function drawWindowChrome(ctx, urlText) {
-    // Fondo base oscuro tipo estudio
+    // Fondo base grafito oscuro
     const bgGrad = ctx.createLinearGradient(0, 0, W, H);
-    bgGrad.addColorStop(0, "#191717");
-    bgGrad.addColorStop(1, "#0f0e0e");
+    bgGrad.addColorStop(0, "#131c18");
+    bgGrad.addColorStop(1, "#0b100e");
     ctx.fillStyle = bgGrad;
     ctx.fillRect(0, 0, W, H);
 
     // Barra superior de ventana
-    ctx.fillStyle = "#222020";
+    ctx.fillStyle = "#18221e";
     ctx.fillRect(0, 0, W, 62);
-    ctx.fillStyle = "rgba(255,255,255,0.08)";
+    ctx.fillStyle = "rgba(237,243,240,0.08)";
     ctx.fillRect(0, 61, W, 1);
 
     // Dots
@@ -42,24 +42,24 @@
 
     // URL
     ctx.font = "500 18px 'JetBrains Mono', monospace";
-    ctx.fillStyle = "#a8a6a1";
+    ctx.fillStyle = "#9aa8a1";
     ctx.fillText(urlText, 128, 37);
 
     // Badge controlado
     roundRect(ctx, W - 404, 15, 374, 32, 16);
-    ctx.fillStyle = "rgba(242, 58, 0, 0.16)";
+    ctx.fillStyle = "rgba(16, 185, 129, 0.16)";
     ctx.fill();
-    ctx.strokeStyle = "rgba(242, 58, 0, 0.55)";
+    ctx.strokeStyle = "rgba(16, 185, 129, 0.55)";
     ctx.lineWidth = 1.2;
     ctx.stroke();
 
     ctx.beginPath();
     ctx.arc(W - 384, 31, 5, 0, Math.PI * 2);
-    ctx.fillStyle = "#f23a00";
+    ctx.fillStyle = "#10b981";
     ctx.fill();
 
     ctx.font = "600 13px 'JetBrains Mono', monospace";
-    ctx.fillStyle = "#ff855e";
+    ctx.fillStyle = "#6ee7b7";
     ctx.fillText("VISTA CONTROLADA · DATOS FICTICIOS", W - 368, 36);
   }
 
@@ -90,20 +90,20 @@
 
     // Barra búsqueda
     roundRect(ctx, 48, 186, 530, 52, 10);
-    ctx.fillStyle = "#201e1e";
+    ctx.fillStyle = "#16201c";
     ctx.fill();
-    ctx.strokeStyle = "rgba(255,255,255,0.12)";
+    ctx.strokeStyle = "rgba(237,243,240,0.12)";
     ctx.stroke();
-    ctx.fillStyle = "#787672";
+    ctx.fillStyle = "#6e7d76";
     ctx.font = "400 18px 'Onest', sans-serif";
     ctx.fillText("Buscar producto o SKU demo...", 70, 219);
 
     roundRect(ctx, 594, 186, 180, 52, 10);
-    ctx.fillStyle = "#f23a00";
+    ctx.fillStyle = "#10b981";
     ctx.fill();
-    ctx.fillStyle = "#ffffff";
-    ctx.font = "600 17px 'Onest', sans-serif";
-    ctx.fillText("Escanear SKU", 630, 219);
+    ctx.fillStyle = "#04150e";
+    ctx.font = "700 17px 'Onest', sans-serif";
+    ctx.fillText("Escanear SKU", 628, 219);
 
     // Grid productos
     const items = [
@@ -121,9 +121,9 @@
       const x = 48 + col * 370;
       const y = 262 + row * 144;
       roundRect(ctx, x, y, 354, 126, 12);
-      ctx.fillStyle = "#1f1d1d";
+      ctx.fillStyle = "#141d19";
       ctx.fill();
-      ctx.strokeStyle = i === 1 ? "rgba(242, 58, 0, 0.7)" : "rgba(255,255,255,0.10)";
+      ctx.strokeStyle = i === 1 ? "rgba(16, 185, 129, 0.72)" : "rgba(237,243,240,0.10)";
       ctx.lineWidth = i === 1 ? 2 : 1;
       ctx.stroke();
 
@@ -146,7 +146,7 @@
       ctx.font = "600 22px 'JetBrains Mono', monospace";
       ctx.fillText(it.price, x + 20, y + 106);
 
-      ctx.fillStyle = "#f23a00";
+      ctx.fillStyle = "#10b981";
       ctx.font = "600 15px 'JetBrains Mono', monospace";
       ctx.fillText("+ Agregar", x + 250, y + 105);
     });
@@ -188,10 +188,10 @@
     ctx.fillText("$116.50", 842, 608);
 
     roundRect(ctx, 842, 622, 282, 38, 19);
-    ctx.fillStyle = "#f23a00";
+    ctx.fillStyle = "#10b981";
     ctx.fill();
-    ctx.fillStyle = "#ffffff";
-    ctx.font = "600 16px 'Onest', sans-serif";
+    ctx.fillStyle = "#04150e";
+    ctx.font = "700 16px 'Onest', sans-serif";
     ctx.fillText("Simular cobro →", 922, 647);
 
     return c;
@@ -221,15 +221,15 @@
     kpis.forEach((k, i) => {
       const x = 48 + i * 281;
       roundRect(ctx, x, 186, 261, 120, 12);
-      ctx.fillStyle = "#1f1d1d";
+      ctx.fillStyle = "#141d19";
       ctx.fill();
-      ctx.strokeStyle = i === 3 ? "rgba(242,58,0,0.55)" : "rgba(255,255,255,0.1)";
+      ctx.strokeStyle = i === 3 ? "rgba(16,185,129,0.6)" : "rgba(237,243,240,0.1)";
       ctx.stroke();
 
-      ctx.fillStyle = "#807e78";
+      ctx.fillStyle = "#6e7d76";
       ctx.font = "600 13px 'JetBrains Mono', monospace";
       ctx.fillText(k[0], x + 22, yVal(218));
-      ctx.fillStyle = i === 3 ? "#f23a00" : "#f0eeea";
+      ctx.fillStyle = i === 3 ? "#10b981" : "#edf3f0";
       ctx.font = "700 34px 'JetBrains Mono', monospace";
       ctx.fillText(k[1], x + 22, 264);
       ctx.fillStyle = "#8a8882";
@@ -266,10 +266,10 @@
       const bh = (b.v / 100) * maxH;
       const by = 636 - bh;
       roundRect(ctx, bx, by, 54, bh, 8);
-      ctx.fillStyle = b.peak ? "#f23a00" : "rgba(240,238,234,0.22)";
+      ctx.fillStyle = b.peak ? "#10b981" : "rgba(237,243,240,0.22)";
       ctx.fill();
 
-      ctx.fillStyle = b.peak ? "#f23a00" : "#8a8882";
+      ctx.fillStyle = b.peak ? "#34d399" : "#9aa8a1";
       ctx.font = "600 15px 'JetBrains Mono', monospace";
       ctx.fillText(b.h, bx + 11, 668);
     });
@@ -331,15 +331,15 @@
     ctx.fillStyle = "#a8a6a1";
     ctx.font = "600 15px 'JetBrains Mono', monospace";
     ctx.fillText("CUMPLIMIENTO DEL TURNO", 48, 206);
-    ctx.fillStyle = "#f23a00";
+    ctx.fillStyle = "#10b981";
     ctx.font = "700 22px 'JetBrains Mono', monospace";
     ctx.fillText("3 / 5 TAREAS · 60%", W - 300, 206);
 
     roundRect(ctx, 48, 222, W - 96, 16, 8);
-    ctx.fillStyle = "#222020";
+    ctx.fillStyle = "#19221e";
     ctx.fill();
     roundRect(ctx, 48, 222, (W - 96) * 0.6, 16, 8);
-    ctx.fillStyle = "#f23a00";
+    ctx.fillStyle = "#10b981";
     ctx.fill();
 
     // Tareas
@@ -366,7 +366,7 @@
       ctx.stroke();
 
       if (t[2]) {
-        ctx.strokeStyle = "#111010";
+        ctx.strokeStyle = "#04150e";
         ctx.lineWidth = 3;
         ctx.beginPath();
         ctx.moveTo(78, y + 36);
@@ -411,10 +411,10 @@
     ctx.fillText("Optimizada en cliente (1280px)", 852, 458);
 
     roundRect(ctx, 788, 570, 160, 48, 24);
-    ctx.fillStyle = "#f23a00";
+    ctx.fillStyle = "#10b981";
     ctx.fill();
-    ctx.fillStyle = "#fff";
-    ctx.font = "600 17px 'Onest', sans-serif";
+    ctx.fillStyle = "#04150e";
+    ctx.font = "700 17px 'Onest', sans-serif";
     ctx.fillText("Aprobar", 834, 600);
 
     roundRect(ctx, 964, 570, 160, 48, 24);

@@ -79,19 +79,35 @@
     });
   }
 
-  /* 5. Skills grid */
+  /* 5. Skills grid + tecnologías en exploración */
   function renderSkills() {
     const grid = document.getElementById("skills-grid");
-    if (!grid) return;
-    grid.innerHTML = DATA.skills
-      .map(
-        (s) => `
-        <div class="glass-pill skill-pill">
-          <span class="skill-icon" aria-hidden="true">${s.svg}</span>
-          <span>${s.name}</span>
-        </div>`
-      )
-      .join("");
+    if (grid) {
+      grid.innerHTML = DATA.skills
+        .map(
+          (s) => `
+          <div class="glass-pill skill-pill">
+            <span class="skill-icon" aria-hidden="true">${s.svg}</span>
+            <span>${s.name}</span>
+          </div>`
+        )
+        .join("");
+    }
+
+    const exp = document.getElementById("skills-exploring");
+    if (exp && Array.isArray(DATA.exploring) && DATA.exploring.length) {
+      exp.innerHTML = DATA.exploring
+        .map(
+          (e) => `
+          <div class="glass-pill exploring-pill">
+            <span class="exploring-dot" aria-hidden="true"></span>
+            <span class="exploring-label">${e.label}:</span>
+            <span class="skill-icon" aria-hidden="true">${e.svg}</span>
+            <strong>${e.name}</strong>
+          </div>`
+        )
+        .join("");
+    }
   }
 
   /* 6. Actualizar info de proyecto bajo el carrusel 3D */
