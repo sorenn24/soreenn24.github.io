@@ -1,6 +1,7 @@
 /* ==========================================================================
    Datos centralizados — Soren Villagomez (sorenn24)
-   Todas las vistas controladas usan exclusivamente datos ficticios.
+   Capturas reales de aplicaciones en producción cargadas con datos de prueba
+   y demo offline real del sistema POS (sin datos privados ni credenciales).
    ========================================================================== */
 
 window.PORTFOLIO_DATA = {
@@ -90,7 +91,7 @@ window.PORTFOLIO_DATA = {
     }
   ],
 
-  /* Tecnologías en exploración activa (presentación honesta) */
+  /* Tecnologías en exploración activa */
   exploring: [
     {
       name: "Rust",
@@ -99,32 +100,52 @@ window.PORTFOLIO_DATA = {
     }
   ],
 
-  /* 3 Sistemas reales en vista controlada (sin datos privados) */
+  /* 3 Sistemas reales con capturas reales + POS en modo demo offline */
   projects: [
     {
       id: "pos",
       num: "01",
       year: "2026",
       title: "Sistema POS e Inventario",
-      context: "Comercio minorista · Tienda de abarrotes",
-      badge: "Demo offline-first",
+      context: "Comercio minorista · PWA offline-first",
+      badge: "App real en modo demo",
+      cover: "./assets/projects/pos-caja.png",
+      liveDemoUrl: "./demos/pos/index.html",
+      demoHint: "Demo real offline (IndexedDB local) · PIN Admin: 1234 · Cajero: 0000",
       description:
-        "Punto de venta e inventario PWA offline-first con escaneo de código de barras en cámara, control de stock y sincronización automática con nube.",
+        "Punto de venta e inventario PWA offline-first con venta multi-ticket, escaneo de código de barras en cámara, cobro a crédito (fiado), cortes de turno y sincronización automática con Supabase.",
       stack: ["React 18", "TypeScript", "Vite", "Tailwind CSS", "Zustand", "Supabase", "Dexie.js", "PWA", "html5-qrcode", "Recharts", "Cloudflare Workers"],
+      gallery: [
+        {
+          src: "./assets/projects/pos-caja.png",
+          title: "Caja y Venta Multi-Ticket",
+          caption: "Espacio principal con categorías rápidas, productos a granel, hasta 3 tickets en paralelo y botones de pago (Tarjeta, Fiado, Cobro Exacto y Cobrar)."
+        },
+        {
+          src: "./assets/projects/pos-inventario.png",
+          title: "Inventario y Resurtido",
+          caption: "Control de existencias en tiempo real, costos, margen de utilidad, códigos de barras, importación CSV y alertas de stock bajo."
+        },
+        {
+          src: "./assets/projects/pos-login.png",
+          title: "Acceso por Perfil y PIN",
+          caption: "Inicio seguro con teclado táctil, separación de permisos Admin / Cajero y operación offline local mediante IndexedDB (Dexie.js)."
+        }
+      ],
       caseStudy: {
         role: "Diseño, arquitectura frontend/backend y despliegue",
-        status: "En operación privada — Vista controlada con catálogo ficticio",
+        status: "En operación privada · Demo pública 100% offline con catálogo semilla",
         privacyNote:
-          "Por confidencialidad del negocio se omiten el nombre comercial real, precios reales, proveedores y base de datos en producción. Esta vista usa el catálogo ficticio «Abarrotes Demo Norte».",
+          "La demo en vivo corre completamente en tu navegador con IndexedDB y datos semilla genéricos («Abarrotes Demo Norte»), sin conectarse a la base de datos ni exponer información real de la tienda.",
         problem:
-          "El cobro y control de existencias se realizaban de forma manual, provocando filas lentas, diferencias al cierre de caja y falta de alertas ante productos por agotarse.",
+          "El cobro y control de existencias se realizaban de forma manual, provocando lentitud en fila, diferencias al cierre de caja y falta de alertas ante productos por agotarse.",
         solution:
-          "Construí una PWA instalable que cobra incluso sin internet con IndexedDB (Dexie.js), lee códigos de barras desde la cámara y sincroniza ventas e inventario con Supabase al recuperar red.",
+          "Construí una PWA instalable con React + TypeScript que cobra incluso sin conexión mediante IndexedDB (Dexie.js), escanea códigos desde la cámara y sincroniza ventas e inventario con Supabase al recuperar red.",
         highlights: [
-          "Estado reactivo de carrito y caja con Zustand y validación de stock.",
+          "Estado reactivo de multi-venta y caja con Zustand, validando stock y granel.",
           "Persistencia offline-first con cola de sincronización hacia PostgreSQL (Supabase).",
-          "Escaneo de código de barras integrado en móvil y escritorio (html5-qrcode).",
-          "Gráficas de rotación y cortes de turno con Recharts."
+          "Lectura de códigos de barras integrada con html5-qrcode e impresión térmica 58/80 mm.",
+          "Módulos de proveedores, fiado/crédito, reportes y corte de turno."
         ]
       }
     },
@@ -132,26 +153,51 @@ window.PORTFOLIO_DATA = {
       id: "opscontrol",
       num: "02",
       year: "2026",
-      title: "OpsControl — Ventas por Hora",
-      context: "Plataforma interna · Monitoreo de sucursales",
-      badge: "Simulador interactivo",
+      title: "OpsControl — Panel Operativo y Ventas",
+      context: "Plataforma interna · Administración de sucursales",
+      badge: "Capturas reales",
+      cover: "./assets/projects/ops-admin.png",
+      liveDemoUrl: null,
+      demoHint: null,
       description:
-        "Dashboard operativo en tiempo real para monitorear ventas por hora, detectar picos de demanda, auditar tickets extraordinarios y consolidar reportes por turno.",
+        "Sistema web interno para control de líderes, horarios semanales por sucursal, captura y auditoría de tickets de venta extraordinaria y reportes operativos centralizados.",
       stack: ["JavaScript (SPA)", "PWA", "Node.js", "Express", "MongoDB", "Mongoose", "express-session", "bcryptjs", "Sharp", "Render"],
+      gallery: [
+        {
+          src: "./assets/projects/ops-admin.png",
+          title: "Panel de Administración y Líderes",
+          caption: "Gestión centralizada de cuentas de líderes por sucursal con control de acceso por PIN, pestañas de Reportes, Tickets i24, Horarios y Ventas Extraordinarias."
+        },
+        {
+          src: "./assets/projects/ops-horarios.png",
+          title: "Programación de Horarios Semanales",
+          caption: "Matriz semanal por sucursal y turno (T1, T2, T3) para planeación y validación de cobertura operativa."
+        },
+        {
+          src: "./assets/projects/ops-venta-extra.png",
+          title: "Captura de Venta Extraordinaria",
+          caption: "Formulario rápido móvil/escritorio para registrar tickets extraordinarios por sucursal, fecha y turno."
+        },
+        {
+          src: "./assets/projects/ops-login.png",
+          title: "Acceso Protegido para Líderes",
+          caption: "Autenticación con selector de perfil y PIN respaldada por sesiones seguras en MongoDB (express-session + bcryptjs)."
+        }
+      ],
       caseStudy: {
         role: "Análisis operativo, desarrollo full-stack y despliegue",
-        status: "Uso interno corporativo — Vista controlada con cifras simuladas",
+        status: "Uso interno corporativo · Galería real con datos de demostración",
         privacyNote:
-          "No se exponen nombres de sucursales, empleados, ventas reales ni credenciales internas. Las cifras, gráficas y tickets mostrados son 100% sintéticos.",
+          "Por confidencialidad interna no se enlaza el servidor en producción ni se muestran datos reales de personal o ventas. Las capturas corresponden a la interfaz real cargada con perfiles ficticios.",
         problem:
-          "Los cortes de ventas extraordinarias y tickets se consolidaban manualmente al final de cada turno, retrasando la visibilidad gerencial y generando errores de captura.",
+          "El seguimiento de ventas extraordinarias, horarios y reportes entre sucursales dependía de capturas dispersas, retrasando la revisión gerencial y dificultando auditorías.",
         solution:
-          "Desarrollé una SPA modular con backend REST en Node.js/Express y MongoDB. Registra ventas por hora, grafica picos por turno y permite auditar tickets con sesiones seguras y compresión de imágenes (Sharp).",
+          "Desarrollé una SPA modular con backend REST en Node.js/Express y MongoDB que centraliza captura de tickets, administración de líderes, horarios semanales y reportes ejecutivos.",
         highlights: [
-          "Tablero comparativo por sucursal y turno con detección de hora pico y ticket promedio.",
-          "Auditoría de ventas extraordinarias y tickets con control de estados.",
-          "Sesiones protegidas (express-session + MongoDB) y contraseñas con bcryptjs.",
-          "Instalable como PWA y desplegado en Render."
+          "Backend REST en Node.js + Express + Mongoose con autenticación bcryptjs y sesiones persistentes.",
+          "Optimización de comprobantes fotográficos en servidor mediante Sharp.",
+          "Interfaz responsiva PWA para uso rápido desde celular o escritorio en sucursal.",
+          "Despliegue automatizado con render.yaml."
         ]
       }
     },
@@ -159,26 +205,46 @@ window.PORTFOLIO_DATA = {
       id: "limpieza",
       num: "03",
       year: "2026",
-      title: "Control de Limpieza e Inspección",
-      context: "Plataforma operativa · Evidencia por turno",
-      badge: "Roles Empleado / Líder",
+      title: "Hub Operativo — Ventas por Hora y Limpieza",
+      context: "Plataforma en sucursal · Cortes y auditoría",
+      badge: "Capturas reales",
+      cover: "./assets/projects/hub-inicio.png",
+      liveDemoUrl: null,
+      demoHint: null,
       description:
-        "Sistema digital para asignación, ejecución y validación de tareas de limpieza y mantenimiento por turno con barra de cumplimiento y revisión de evidencia.",
-      stack: ["HTML5", "CSS3", "JavaScript Modular", "PWA", "Procesamiento en cliente", "Cloudflare Workers"],
+        "Centro web de control diario en sucursal que reúne captura de cortes y venta por hora, checklist fotográfico de auditoría de limpieza y panel de supervisión desplegado en Cloudflare Workers.",
+      stack: ["HTML5", "CSS3", "JavaScript Modular", "PWA", "Supabase", "Cloudflare Workers"],
+      gallery: [
+        {
+          src: "./assets/projects/hub-inicio.png",
+          title: "Hub Operativo de Sucursal",
+          caption: "Pantalla principal de acceso rápido a los módulos de Venta por Hora, Auditoría de Limpieza, dinámica de equipo y Panel de Liderazgo con NIP."
+        },
+        {
+          src: "./assets/projects/hub-ventas.png",
+          title: "Cortes y Venta por Hora",
+          caption: "Control cronológico por turno con registro de monto, responsable, estado (reportado / no reportado) y evidencia fotográfica por franja horaria."
+        },
+        {
+          src: "./assets/projects/hub-limpieza.png",
+          title: "Auditoría Operativa de Limpieza",
+          caption: "Acceso por sucursal y perfil de turno para ejecución guiada de tareas, captura optimizada en cliente y revisión en panel de liderazgo."
+        }
+      ],
       caseStudy: {
         role: "Diseño de flujo operativo, desarrollo web y despliegue en edge",
-        status: "Uso interno operativo — Vista controlada con tareas de ejemplo",
+        status: "Uso interno en sucursal · Galería real con registros ficticios",
         privacyNote:
-          "Los checklists, horarios, responsables y fotografías reales fueron reemplazados por registros simulados para proteger la privacidad operativa.",
+          "El módulo de venta por hora y limpieza se muestra con la interfaz real alimentada con registros simulados («Operador Demo») sin exponer fotos, montos reales ni credenciales.",
         problem:
-          "El control de limpieza y mantenimiento en papel dificultaba validar qué tareas se completaban en cada turno y no dejaba trazabilidad clara para la supervisión.",
+          "Los cortes horarios y checklists de limpieza se reportaban manualmente en papel o mensajería, complicando verificar puntualidad y evidencia por turno.",
         solution:
-          "Implementé una app web ultraligera servida en Cloudflare Workers con vistas separadas para Empleado y Líder, actualización instantánea de cumplimiento y optimización de imágenes desde el cliente.",
+          "Implementé una PWA ligera servida en Cloudflare Workers con Supabase como backend, agrupando cortes horarios, auditoría fotográfica de limpieza y panel de supervisión.",
         highlights: [
-          "Separación entre Vista Empleado (ejecución) y Vista Líder (auditoría).",
-          "Barra de cumplimiento en tiempo real calculada por turno con registro de hora.",
-          "Procesamiento de imagen del lado del cliente antes del envío.",
-          "Diseño móvil ágil para operación diaria."
+          "Control por franja horaria (T1, T2, T3) con detección automática de fecha operativa nocturna.",
+          "Compresión y procesamiento de imágenes WebP del lado del cliente antes de subir.",
+          "Separación entre vista operativa de empleados y panel de liderazgo protegido con NIP.",
+          "Despliegue estático ultrarrápido en Cloudflare Workers."
         ]
       }
     }
@@ -193,11 +259,11 @@ window.PORTFOLIO_DATA = {
       org: "Ciber i24h",
       bullets: [
         "Liderazgo y supervisión integral de sucursales: turnos, atención a usuarios y cumplimiento administrativo.",
-        "Diseño y despliegue de plataforma web interna con dashboard interactivo para ventas por hora y auditoría de tickets.",
+        "Diseño y despliegue de OpsControl y Hub Operativo para registro de ventas por hora, horarios y auditoría de tickets.",
         "Desarrollo de sistema digital de inspección, limpieza y mantenimiento por turno con trazabilidad operativa.",
         "Digitalización de reportes ejecutivos y soporte correctivo en redes locales y estaciones de trabajo."
       ],
-      tags: ["OpsControl", "Limpieza PWA", "Node.js", "MongoDB", "Cloudflare"]
+      tags: ["OpsControl", "Hub Operativo", "Node.js", "MongoDB", "Cloudflare"]
     },
     {
       period: "Feb 2025 – Ene 2026",
@@ -243,119 +309,5 @@ window.PORTFOLIO_DATA = {
     { name: "Español", level: "Nativo" },
     { name: "Inglés", level: "Técnico / Profesional" },
     { name: "Portugués", level: "Básico" }
-  ],
-
-  /* Datasets estrictamente sintéticos para las vistas controladas */
-  sandboxData: {
-    pos: {
-      storeName: "Abarrotes Demo Norte",
-      products: [
-        { id: "p1", sku: "7501001", name: "Leche Entera Demo 1 L", price: 28.5, stock: 18, low: false },
-        { id: "p2", sku: "7501002", name: "Pan de Caja Integral 680 g", price: 46.0, stock: 4, low: true },
-        { id: "p3", sku: "7501003", name: "Huevo Blanco 12 pzas", price: 42.0, stock: 11, low: false },
-        { id: "p4", sku: "7501004", name: "Café Soluble Frasco 90 g", price: 79.5, stock: 3, low: true },
-        { id: "p5", sku: "7501005", name: "Agua Natural 1.5 L", price: 16.0, stock: 34, low: false },
-        { id: "p6", sku: "7501006", name: "Arroz Grano Largo 900 g", price: 24.0, stock: 15, low: false }
-      ],
-      barcodePool: ["p3", "p1", "p4", "p5", "p2", "p6"]
-    },
-
-    opscontrol: {
-      branches: {
-        centro: {
-          label: "Sucursal Centro",
-          shifts: {
-            matutino: {
-              label: "Matutino",
-              hours: [
-                { hour: "08:00", sales: 1420, tickets: 16 },
-                { hour: "09:00", sales: 1890, tickets: 21 },
-                { hour: "10:00", sales: 2640, tickets: 28 },
-                { hour: "11:00", sales: 2310, tickets: 24 },
-                { hour: "12:00", sales: 3180, tickets: 33 },
-                { hour: "13:00", sales: 2940, tickets: 30 },
-                { hour: "14:00", sales: 2050, tickets: 22 },
-                { hour: "15:00", sales: 1680, tickets: 18 }
-              ],
-              audits: [
-                { id: "TK-401", title: "Impresión masiva — Folio demo", time: "10:24", amount: "$640", status: "ok" },
-                { id: "TK-408", title: "Ajuste de venta extraordinaria", time: "12:11", amount: "$410", status: "warn" },
-                { id: "TK-415", title: "Recarga y servicio corporativo", time: "13:45", amount: "$520", status: "ok" }
-              ]
-            },
-            vespertino: {
-              label: "Vespertino",
-              hours: [
-                { hour: "16:00", sales: 1920, tickets: 19 },
-                { hour: "17:00", sales: 2480, tickets: 26 },
-                { hour: "18:00", sales: 3420, tickets: 36 },
-                { hour: "19:00", sales: 3860, tickets: 41 },
-                { hour: "20:00", sales: 2910, tickets: 29 },
-                { hour: "21:00", sales: 2140, tickets: 23 },
-                { hour: "22:00", sales: 1580, tickets: 15 },
-                { hour: "23:00", sales: 1120, tickets: 11 }
-              ],
-              audits: [
-                { id: "TK-512", title: "Paquete nocturno de estaciones", time: "19:06", amount: "$890", status: "ok" },
-                { id: "TK-519", title: "Cancelación de ticket duplicado", time: "20:33", amount: "$215", status: "warn" },
-                { id: "TK-523", title: "Cierre parcial validado", time: "22:50", amount: "$1,120", status: "ok" }
-              ]
-            }
-          }
-        },
-        poniente: {
-          label: "Sucursal Poniente",
-          shifts: {
-            matutino: {
-              label: "Matutino",
-              hours: [
-                { hour: "08:00", sales: 980, tickets: 11 },
-                { hour: "09:00", sales: 1340, tickets: 15 },
-                { hour: "10:00", sales: 1920, tickets: 20 },
-                { hour: "11:00", sales: 2190, tickets: 23 },
-                { hour: "12:00", sales: 2410, tickets: 26 },
-                { hour: "13:00", sales: 1850, tickets: 19 },
-                { hour: "14:00", sales: 1520, tickets: 17 },
-                { hour: "15:00", sales: 1290, tickets: 14 }
-              ],
-              audits: [
-                { id: "TK-204", title: "Venta de insumos oficina", time: "11:18", amount: "$380", status: "ok" },
-                { id: "TK-209", title: "Diferencia en fondo inicial", time: "08:15", amount: "$150", status: "warn" },
-                { id: "TK-214", title: "Paquete de horas prepago", time: "12:52", amount: "$460", status: "ok" }
-              ]
-            },
-            vespertino: {
-              label: "Vespertino",
-              hours: [
-                { hour: "16:00", sales: 1510, tickets: 16 },
-                { hour: "17:00", sales: 2110, tickets: 21 },
-                { hour: "18:00", sales: 2690, tickets: 27 },
-                { hour: "19:00", sales: 3150, tickets: 31 },
-                { hour: "20:00", sales: 2720, tickets: 28 },
-                { hour: "21:00", sales: 1980, tickets: 20 },
-                { hour: "22:00", sales: 1390, tickets: 13 },
-                { hour: "23:00", sales: 960, tickets: 9 }
-              ],
-              audits: [
-                { id: "TK-301", title: "Reservación grupal demo", time: "18:40", amount: "$720", status: "ok" },
-                { id: "TK-307", title: "Revisión de comprobante", time: "21:12", amount: "$290", status: "warn" },
-                { id: "TK-311", title: "Entrega de turno verificada", time: "23:02", amount: "$960", status: "ok" }
-              ]
-            }
-          }
-        }
-      }
-    },
-
-    limpieza: {
-      shiftLabel: "Turno Vespertino · Zona Demostración",
-      tasks: [
-        { id: "t1", title: "Desinfección de mostrador y terminal", zone: "Área de atención", done: true, time: "16:08" },
-        { id: "t2", title: "Limpieza de estaciones y periféricos", zone: "Zona de cómputo A", done: true, time: "16:22" },
-        { id: "t3", title: "Revisión y reposición en sanitarios", zone: "Servicios", done: false, time: "Pendiente" },
-        { id: "t4", title: "Barrido y trapeado de pasillos", zone: "Área general", done: false, time: "Pendiente" },
-        { id: "t5", title: "Vaciado de cestos y sellado de bolsas", zone: "Exterior / patio", done: true, time: "16:40" }
-      ]
-    }
-  }
+  ]
 };

@@ -6,7 +6,7 @@
   <meta name="description" content="Portafolio de Soren Villagomez — Desarrollador Full Stack e Ingeniero en Desarrollo y Gestión de Software desde Santa Catarina, Nuevo León.">
   <meta name="author" content="Soren Villagomez">
   <meta property="og:title" content="Soren Villagomez — Desarrollador Full Stack">
-  <meta property="og:description" content="Aplicaciones web operativas, sistemas POS offline-first, tableros de ventas y automatización con vistas controladas interactivas.">
+  <meta property="og:description" content="Aplicaciones web reales en operación: capturas auténticas, casos de estudio y acceso directo al POS en modo demo offline.">
   <meta property="og:type" content="website">
   <title>Soren Villagomez — Desarrollador Full Stack</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%230b100e'/%3E%3Ccircle cx='32' cy='32' r='28' fill='none' stroke='%2310b981' stroke-width='2.5'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='700' font-size='22' fill='%23edf3f0'%3ESV%3C/text%3E%3C/svg%3E">
@@ -111,7 +111,7 @@
       </div>
     </section>
 
-    <!-- 2. Skills (3 columnas desktop / 2 columnas móvil con iconos a color) -->
+    <!-- 2. Skills (18 reales + Explorando Rust) -->
     <section id="skills" class="section section-narrow reveal">
       <div class="skills-head">
         <h2 class="section-title">Skills.</h2>
@@ -123,11 +123,11 @@
       </div>
 
       <div id="skills-exploring" class="skills-exploring">
-        <!-- Explorando actualmente (ej. Rust) -->
+        <!-- Explorando actualmente (Rust) -->
       </div>
     </section>
 
-    <!-- 3. Proyectos (Carrusel 3D WebGL con ondas + Vistas controladas interactivas) -->
+    <!-- 3. Proyectos (Capturas reales en Carrusel 3D WebGL + Demo real POS) -->
     <section id="proyectos" class="section section-projects reveal">
       <div class="section-narrow">
         <div class="section-head">
@@ -140,13 +140,13 @@
           </div>
           <div class="hairline hairline-left" aria-hidden="true"></div>
           <p class="projects-note">
-            Sistemas reales en operación presentados en <span class="accent-text">vista controlada</span> con datos ficticios para proteger la privacidad. Arrastra el carrusel o abre cada demo interactiva.
+            Capturas reales de las aplicaciones en operación, cargadas con <span class="accent-text">datos de prueba</span> para proteger la privacidad de clientes y sucursales. El sistema POS además está disponible en vivo en modo demo 100% offline.
           </p>
         </div>
       </div>
 
       <div class="gl-breakout">
-        <div id="gl-stage" class="gl-stage" role="region" aria-roledescription="carrusel" aria-label="Carrusel 3D de proyectos" tabindex="0">
+        <div id="gl-stage" class="gl-stage" role="region" aria-roledescription="carrusel" aria-label="Carrusel 3D de capturas reales" tabindex="0">
           <!-- Canvas WebGL (Three.js) o fallback CSS 3D -->
         </div>
 
@@ -155,15 +155,10 @@
           <p id="project-desc" class="project-desc"></p>
           <div id="project-tags" class="project-tags"></div>
 
-          <div class="project-ctas">
-            <button type="button" id="open-demo-btn" class="btn-solid-pill">
-              <span>Probar vista interactiva</span>
-              <span aria-hidden="true">&nearr;</span>
-            </button>
-            <button type="button" id="open-case-btn" class="glass-pill btn-case-pill">
-              <span>Caso de estudio</span>
-            </button>
+          <div id="project-ctas" class="project-ctas">
+            <!-- Generado dinámicamente según si tiene demo en vivo o galería -->
           </div>
+          <p id="project-demo-hint" class="project-demo-hint" hidden></p>
         </div>
 
         <div class="carousel-controls">
@@ -182,7 +177,7 @@
       </div>
     </section>
 
-    <!-- 4. Trayectoria (Línea de tiempo minimalista + Educación) -->
+    <!-- 4. Trayectoria -->
     <section id="trayectoria" class="section section-narrow reveal">
       <div class="section-head">
         <div class="section-label-row">
@@ -230,7 +225,7 @@
         </p>
 
         <p class="about-text">
-          Me especializo en <span class="accent-strong">sistemas web, automatización y análisis de datos</span>. Por respeto a la privacidad de los negocios y equipos con los que colaboro, los proyectos de este portafolio se presentan como <strong>demos controladas con datos ficticios</strong> para que puedas probar cada flujo sin exponer información real.
+          Me especializo en <span class="accent-strong">sistemas web, automatización y análisis de datos</span>. Por confidencialidad operativa, las apps internas se muestran con capturas reales limpias (sin registros ni nombres de clientes) y el punto de venta corre en modo demo local aislado de producción.
         </p>
 
         <div class="about-langs" id="languages-pills">
@@ -287,24 +282,20 @@
     </div>
   </footer>
 
-  <!-- Modal de Vista Controlada (Demo interactiva + Caso de estudio) -->
-  <div id="sandbox-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+  <!-- Modal de Galería Real y Arquitectura -->
+  <div id="project-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
     <div class="modal-backdrop" id="modal-backdrop"></div>
     <div class="modal-card" role="document">
       <div class="modal-head">
         <div class="modal-head-left">
-          <span class="controlled-badge">
+          <span class="controlled-badge" id="modal-badge">
             <span class="badge-dot" aria-hidden="true"></span>
-            VISTA CONTROLADA · DATOS FICTICIOS
+            CAPTURAS REALES · DATOS DE PRUEBA
           </span>
           <h3 id="modal-title" class="modal-title"></h3>
         </div>
 
         <div class="modal-head-right">
-          <div class="modal-tabs" role="tablist" aria-label="Modo de visualización">
-            <button type="button" class="modal-tab is-active" role="tab" aria-selected="true" data-modal-tab="demo">Demo interactiva</button>
-            <button type="button" class="modal-tab" role="tab" aria-selected="false" data-modal-tab="case">Caso de estudio</button>
-          </div>
           <button type="button" id="modal-close" class="icon-btn modal-close-btn" aria-label="Cerrar ventana">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
               <path d="M18 6 6 18M6 6l12 12"></path>
@@ -314,15 +305,14 @@
       </div>
 
       <div id="modal-body" class="modal-body">
-        <!-- Demo interactiva o caso de estudio inyectado dinámicamente -->
+        <!-- Galería de capturas reales y detalles técnicos -->
       </div>
     </div>
   </div>
 
-  <!-- Three.js global (sin ES modules para máxima compatibilidad) -->
+  <!-- Three.js global -->
   <script src="https://cdn.jsdelivr.net/npm/three@0.152.2/build/three.min.js" defer></script>
   <script src="./js/data.js" defer></script>
-  <script src="./js/sandboxes.js" defer></script>
   <script src="./js/carousel3d.js" defer></script>
   <script src="./js/main.js" defer></script>
 </body>

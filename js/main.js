@@ -1,26 +1,22 @@
 /* ==========================================================================
    Orquestación principal — Soren Villagomez
-   Tema dark-first + floating glass navbar + carrusel 3D + modal controlado
+   Capturas reales + Carrusel 3D WebGL + Galería modal + Demo real POS
    ========================================================================== */
 
 (function () {
   const DATA = window.PORTFOLIO_DATA;
-  const SANDBOXES = window.PORTFOLIO_SANDBOXES;
   let activeIndex = 0;
-  let activeModalTab = "demo";
+  let activeGalleryIdx = 0;
   let lastFocused = null;
   let carouselApi = null;
 
-  /* 1. Tema dark-first con toggle persistente */
+  /* 1. Tema oscuro grafito-esmeralda por defecto */
   function initTheme() {
     const html = document.documentElement;
     const btn = document.getElementById("theme-toggle");
     const saved = localStorage.getItem("sv-theme-v2");
-    if (saved === "light") {
-      html.classList.remove("dark");
-    } else {
-      html.classList.add("dark");
-    }
+    if (saved === "light") html.classList.remove("dark");
+    else html.classList.add("dark");
 
     btn.addEventListener("click", () => {
       const isDark = html.classList.toggle("dark");
@@ -28,12 +24,10 @@
     });
   }
 
-  /* 2. Header que se transforma en pill flotante al hacer scroll */
+  /* 2. Header que se transforma en pill flotante */
   function initHeaderScroll() {
     const header = document.getElementById("header");
-    const onScroll = () => {
-      header.classList.toggle("is-scrolled", window.scrollY > 24);
-    };
+    const onScroll = () => header.classList.toggle("is-scrolled", window.scrollY > 24);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
   }
@@ -58,13 +52,11 @@
 
     menu.querySelectorAll("a").forEach((a) => a.addEventListener("click", close));
     document.addEventListener("click", (e) => {
-      if (!menu.hidden && !menu.contains(e.target) && !btn.contains(e.target)) {
-        close();
-      }
+      if (!menu.hidden && !menu.contains(e.target) && !btn.contains(e.target)) close();
     });
   }
 
-  /* 4. Animación de entrada por palabras en Hero (nunca parte palabras en móvil) */
+  /* 4. Entrada por palabras en Hero */
   function initHeroWords() {
     let delay = 0.04;
     document.querySelectorAll("[data-animate-words]").forEach((el) => {
@@ -110,7 +102,7 @@
     }
   }
 
-  /* 6. Actualizar info de proyecto bajo el carrusel 3D */
+  /* 6. Actualizar info y botones del proyecto activo bajo el carrusel 3D */
   function updateProjectInfo(idx, immediate = false) {
     activeIndex = idx;
     const p = DATA.projects[idx];
@@ -118,6 +110,8 @@
     const titleEl = document.getElementById("project-title");
     const descEl = document.getElementById("project-desc");
     const tagsEl = document.getElementById("project-tags");
+    const ctasEl = document.getElementById("project-ctas");
+    const hintEl = document.getElementById("project-demo-hint");
     const counterEl = document.getElementById("carousel-counter");
 
     const apply = () => {
@@ -127,13 +121,38 @@
         .slice(0, 6)
         .map((t) => `<span class="glass-pill tech-pill">${t}</span>`)
         .join("");
+
+      if (p.liveDemoUrl) {
+        ctasEl.innerHTML = `
+          <a href="${p.liveDemoUrl}" target="_blank" rel="noopener noreferrer" class="btn-solid-pill">
+            <span>Probar app real (Demo)</span>
+            <span aria-hidden="true">&nearr;</span>
+          </a>
+          <button type="button" id="open-gallery-btn" class="glass-pill btn-case-pill">
+            <span>Ver capturas y detalles (${p.gallery.length})</span>
+          </button>`;
+        hintEl.textContent = p.demoHint || "";
+        hintEl.hidden = !p.demoHint;
+      } else {
+        ctasEl.innerHTML = `
+          <button type="button" id="open-gallery-btn" class="btn-solid-pill">
+            <span>Ver capturas y arquitectura (${p.gallery.length})</span>
+            <span aria-hidden="true">&nearr;</span>
+          </button>`;
+        hintEl.hidden = true;
+      }
+
+      const galleryBtn = document.getElementById("open-gallery-btn");
+      if (galleryBtn) {
+        galleryBtn.addEventListener("click", () => openProjectModal(0));
+      }
+
       counterEl.textContent = `${idx + 1} / ${DATA.projects.length}`;
       info.classList.remove("is-swapping");
     };
 
-    if (immediate) {
-      apply();
-    } else {
+    if (immediate) apply();
+    else {
       info.classList.add("is-swapping");
       setTimeout(apply, 140);
     }
@@ -158,94 +177,142 @@
     });
   }
 
-  /* 8. Modal de Vista Controlada (Demo interactiva + Caso de estudio) */
-  function initSandboxModal() {
-    const modal = document.getElementById("sandbox-modal");
+  /* 8. Modal de Galería Real y Arquitectura */
+  let openProjectModal = () => {};
+
+  function initProjectModal() {
+    const modal = document.getElementById("project-modal");
     const backdrop = document.getElementById("modal-backdrop");
     const closeBtn = document.getElementById("modal-close");
     const titleEl = document.getElementById("modal-title");
+    const badgeEl = document.getElementById("modal-badge");
     const bodyEl = document.getElementById("modal-body");
-    const tabs = modal.querySelectorAll("[data-modal-tab]");
 
-    function renderModalContent() {
+    function renderModal() {
       const p = DATA.projects[activeIndex];
+      const slide = p.gallery[activeGalleryIdx] || p.gallery[0];
       titleEl.textContent = p.title;
+      badgeEl.innerHTML = `<span class="badge-dot" aria-hidden="true"></span> ${p.badge.toUpperCase()} · ${p.year}`;
 
-      tabs.forEach((tab) => {
-        const isActive = tab.getAttribute("data-modal-tab") === activeModalTab;
-        tab.classList.toggle("is-active", isActive);
-        tab.setAttribute("aria-selected", String(isActive));
-      });
-
-      if (activeModalTab === "demo") {
-        bodyEl.innerHTML = `<div id="modal-sandbox-mount"></div>`;
-        const mount = document.getElementById("modal-sandbox-mount");
-        SANDBOXES.render(p.id, mount);
-      } else {
-        bodyEl.innerHTML = `
-          <div class="case-privacy">
-            <span>POLÍTICA DE VISTA CONTROLADA</span>
-            ${p.caseStudy.privacyNote}
+      bodyEl.innerHTML = `
+        <div class="gallery-viewer">
+          <div class="gallery-main-frame">
+            <img src="${slide.src}" alt="${slide.title} — ${p.title}" class="gallery-main-img">
           </div>
-
-          <div class="case-grid">
-            <div class="case-box">
-              <span class="case-label">EL PROBLEMA</span>
-              <p>${p.caseStudy.problem}</p>
+          <div class="gallery-caption-bar">
+            <div>
+              <strong class="gallery-slide-title">${slide.title}</strong>
+              <p class="gallery-slide-caption">${slide.caption}</p>
             </div>
-            <div class="case-box">
-              <span class="case-label">LA SOLUCIÓN</span>
-              <p>${p.caseStudy.solution}</p>
+            <span class="gallery-count tabular-nums">${activeGalleryIdx + 1} / ${p.gallery.length}</span>
+          </div>
+
+          <div class="gallery-thumbs" role="tablist" aria-label="Capturas del proyecto">
+            ${p.gallery
+              .map(
+                (g, i) => `
+              <button
+                type="button"
+                class="gallery-thumb ${i === activeGalleryIdx ? "is-active" : ""}"
+                data-gallery-idx="${i}"
+                role="tab"
+                aria-selected="${i === activeGalleryIdx}"
+                aria-label="Ver captura: ${g.title}"
+              >
+                <img src="${g.src}" alt="${g.title}">
+                <span>${g.title}</span>
+              </button>`
+              )
+              .join("")}
+          </div>
+        </div>
+
+        ${
+          p.liveDemoUrl
+            ? `
+          <div class="modal-demo-bar">
+            <div>
+              <span class="mono-text" style="color:var(--accent);">DEMO REAL DISPONIBLE</span>
+              <div class="modal-demo-hint">${p.demoHint || "Prueba la aplicación real en tu navegador."}</div>
             </div>
-          </div>
+            <a href="${p.liveDemoUrl}" target="_blank" rel="noopener noreferrer" class="btn-solid-pill">
+              <span>Abrir app real (Demo)</span>
+              <span aria-hidden="true">&nearr;</span>
+            </a>
+          </div>`
+            : ""
+        }
 
-          <div class="case-box" style="margin-bottom:16px;">
-            <span class="case-label">ASPECTOS TÉCNICOS CLAVE</span>
-            <ul class="case-list">
-              ${p.caseStudy.highlights.map((h) => `<li>${h}</li>`).join("")}
-            </ul>
-          </div>
+        <div class="case-privacy">
+          <span>PRIVACIDAD Y DATOS</span>
+          ${p.caseStudy.privacyNote}
+        </div>
 
+        <div class="case-grid">
           <div class="case-box">
-            <span class="case-label">STACK COMPLETO · ${p.year}</span>
-            <div class="case-tags">
-              ${p.stack.map((t) => `<span class="mini-tag">${t}</span>`).join("")}
-            </div>
+            <span class="case-label">EL PROBLEMA</span>
+            <p>${p.caseStudy.problem}</p>
           </div>
-        `;
-      }
+          <div class="case-box">
+            <span class="case-label">LA SOLUCIÓN</span>
+            <p>${p.caseStudy.solution}</p>
+          </div>
+        </div>
+
+        <div class="case-box" style="margin-bottom:16px;">
+          <span class="case-label">MÓDULOS Y DECISIONES TÉCNICAS</span>
+          <ul class="case-list">
+            ${p.caseStudy.highlights.map((h) => `<li>${h}</li>`).join("")}
+          </ul>
+        </div>
+
+        <div class="case-box">
+          <span class="case-label">STACK COMPLETO · ${p.year}</span>
+          <div class="case-tags">
+            ${p.stack.map((t) => `<span class="mini-tag">${t}</span>`).join("")}
+          </div>
+        </div>
+      `;
+
+      bodyEl.querySelectorAll("[data-gallery-idx]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeGalleryIdx = Number(btn.getAttribute("data-gallery-idx"));
+          renderModal();
+        });
+      });
     }
 
-    function open(tab) {
-      activeModalTab = tab || "demo";
+    openProjectModal = (slideIdx = 0) => {
+      activeGalleryIdx = slideIdx;
       lastFocused = document.activeElement;
-      renderModalContent();
+      renderModal();
       modal.hidden = false;
       document.body.style.overflow = "hidden";
       closeBtn.focus();
-    }
+    };
 
-    function close() {
+    const close = () => {
       if (modal.hidden) return;
       modal.hidden = true;
       document.body.style.overflow = "";
       if (lastFocused && typeof lastFocused.focus === "function") lastFocused.focus();
-    }
+    };
 
-    document.getElementById("open-demo-btn").addEventListener("click", () => open("demo"));
-    document.getElementById("open-case-btn").addEventListener("click", () => open("case"));
     closeBtn.addEventListener("click", close);
     backdrop.addEventListener("click", close);
-
-    tabs.forEach((tab) => {
-      tab.addEventListener("click", () => {
-        activeModalTab = tab.getAttribute("data-modal-tab");
-        renderModalContent();
-      });
-    });
-
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && !modal.hidden) close();
+      if (modal.hidden) return;
+      if (e.key === "Escape") close();
+      if (e.key === "ArrowRight") {
+        const len = DATA.projects[activeIndex].gallery.length;
+        activeGalleryIdx = (activeGalleryIdx + 1) % len;
+        renderModal();
+      }
+      if (e.key === "ArrowLeft") {
+        const len = DATA.projects[activeIndex].gallery.length;
+        activeGalleryIdx = (activeGalleryIdx - 1 + len) % len;
+        renderModal();
+      }
     });
   }
 
@@ -298,7 +365,7 @@
     }
   }
 
-  /* 10. Copiar correo (Hero + Contacto) */
+  /* 10. Copiar correo */
   function initCopyEmail() {
     const bind = (btnId, labelId, original) => {
       const btn = document.getElementById(btnId);
@@ -316,17 +383,14 @@
           ta.remove();
         }
         label.textContent = "Correo copiado ✓";
-        setTimeout(() => {
-          label.textContent = original;
-        }, 2000);
+        setTimeout(() => { label.textContent = original; }, 2000);
       });
     };
-
     bind("hero-copy-email", "hero-email-label", DATA.profile.email);
     bind("contact-copy-email", "contact-email-label", DATA.profile.email);
   }
 
-  /* 11. Scroll reveal & link activo */
+  /* 11. Scroll reveal + single-active scroll-spy */
   function initObservers() {
     const reveals = document.querySelectorAll(".reveal");
     if ("IntersectionObserver" in window) {
@@ -342,27 +406,27 @@
         { threshold: 0.1 }
       );
       reveals.forEach((el) => revObs.observe(el));
-
-      const sections = Array.from(document.querySelectorAll("main section[id]"));
-      const navLinks = Array.from(document.querySelectorAll(".header-nav .nav-link"));
-      const updateActiveNav = () => {
-        const marker = window.scrollY + window.innerHeight * 0.35;
-        let currentId = sections[0] ? sections[0].id : "";
-        for (const sec of sections) {
-          if (sec.offsetTop <= marker) currentId = sec.id;
-        }
-        if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 40 && sections.length) {
-          currentId = sections[sections.length - 1].id;
-        }
-        navLinks.forEach((a) => {
-          a.classList.toggle("is-active", a.getAttribute("href") === `#${currentId}`);
-        });
-      };
-      updateActiveNav();
-      window.addEventListener("scroll", updateActiveNav, { passive: true });
     } else {
       reveals.forEach((el) => el.classList.add("is-visible"));
     }
+
+    const sections = Array.from(document.querySelectorAll("main section[id]"));
+    const navLinks = Array.from(document.querySelectorAll(".header-nav .nav-link"));
+    const updateActiveNav = () => {
+      const marker = window.scrollY + window.innerHeight * 0.35;
+      let currentId = sections[0] ? sections[0].id : "";
+      for (const sec of sections) {
+        if (sec.offsetTop <= marker) currentId = sec.id;
+      }
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 40 && sections.length) {
+        currentId = sections[sections.length - 1].id;
+      }
+      navLinks.forEach((a) => {
+        a.classList.toggle("is-active", a.getAttribute("href") === `#${currentId}`);
+      });
+    };
+    updateActiveNav();
+    window.addEventListener("scroll", updateActiveNav, { passive: true });
   }
 
   document.addEventListener("DOMContentLoaded", () => {
@@ -374,8 +438,8 @@
     initMobileMenu();
     initHeroWords();
     renderSkills();
+    initProjectModal();
     initProjectsCarousel();
-    initSandboxModal();
     renderProfileSections();
     initCopyEmail();
     initObservers();
