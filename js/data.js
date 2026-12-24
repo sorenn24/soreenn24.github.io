@@ -11,7 +11,7 @@ window.PORTFOLIO_DATA = {
     phone: "+52 81 4108 2955",
     github: "https://github.com/sorenn24",
     linkedin: "https://www.linkedin.com/in/s-villagomez-245b942a6",
-    cv: "https://www.canva.com/d/QsrRHKSRHywgPYZ",
+    cv: "https://www.canva.com/d/iZz-Rs7v0fqJg-B",
     timezone: "America/Monterrey"
   },
 
@@ -222,7 +222,7 @@ window.PORTFOLIO_DATA = {
       period: "Feb 2025 – Ene 2026",
       duration: "12 meses",
       current: false,
-      role: "Analista de Datos y Automatización Jr.",
+      role: "Becario de Análisis de Datos y Automatización",
       org: "Bosch Rexroth",
       bullets: [
         "Implementación de bots y flujos en Power Automate para gestión y control de cursos internos.",

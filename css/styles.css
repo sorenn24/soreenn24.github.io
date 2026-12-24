@@ -216,6 +216,14 @@ svg {
   transform: scale(1.05);
 }
 
+.avatar-ring.avatar-photo {
+  padding: 0;
+  overflow: hidden;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
 .header-nav {
   display: flex;
   align-items: center;
@@ -897,11 +905,22 @@ svg {
   display: flex;
   align-items: center;
   justify-content: center;
+  overflow: hidden;
+  padding: 0;
   font-size: 32px;
   font-weight: 700;
   letter-spacing: -0.04em;
   color: var(--ink);
   box-shadow: 0 18px 40px -22px rgba(0, 0, 0, 0.5);
+}
+
+.about-avatar-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  border-radius: 9999px;
 }
 
 .about-text {
