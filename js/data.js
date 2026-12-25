@@ -107,45 +107,45 @@ window.PORTFOLIO_DATA = {
       num: "01",
       year: "2026",
       title: "Sistema POS e Inventario",
-      context: "Comercio minorista · PWA offline-first",
+      context: "Tienda de abarrotes · Aplicación web offline",
       badge: "App real en modo demo",
       cover: "./assets/projects/pos-caja.png",
       liveDemoUrl: "./demos/pos/index.html",
       demoHint: "Demo real offline (IndexedDB local) · PIN Admin: 1234 · Cajero: 0000",
       description:
-        "Punto de venta e inventario PWA offline-first con venta multi-ticket, escaneo de código de barras en cámara, cobro a crédito (fiado), cortes de turno y sincronización automática con Supabase.",
+        "Punto de venta e inventario que desarrollé para digitalizar el control de una tienda que antes llevaba todos sus registros por escrito. Permite cobrar varios tickets a la vez, escanear códigos con la cámara, gestionar cuentas de crédito (fiado), realizar cortes de turno y operar sin internet con respaldo en Supabase.",
       stack: ["React 18", "TypeScript", "Vite", "Tailwind CSS", "Zustand", "Supabase", "Dexie.js", "PWA", "html5-qrcode", "Recharts", "Cloudflare Workers"],
       gallery: [
         {
           src: "./assets/projects/pos-caja.png",
           title: "Caja y Venta Multi-Ticket",
-          caption: "Espacio principal con categorías rápidas, productos a granel, hasta 3 tickets en paralelo y botones de pago (Tarjeta, Fiado, Cobro Exacto y Cobrar)."
+          caption: "Pantalla principal de cobro con categorías rápidas, productos a granel, hasta 3 tickets abiertos en paralelo y métodos de pago (tarjeta, fiado, cobro exacto y cobrar)."
         },
         {
           src: "./assets/projects/pos-inventario.png",
           title: "Inventario y Resurtido",
-          caption: "Control de existencias en tiempo real, costos, margen de utilidad, códigos de barras, importación CSV y alertas de stock bajo."
+          caption: "Control de existencias, costos, margen de utilidad, códigos de barras, importación por CSV y avisos de stock bajo."
         },
         {
           src: "./assets/projects/pos-login.png",
           title: "Acceso por Perfil y PIN",
-          caption: "Inicio seguro con teclado táctil, separación de permisos Admin / Cajero y operación offline local mediante IndexedDB (Dexie.js)."
+          caption: "Inicio de sesión con teclado táctil por PIN, permisos separados para administrador y cajero, y guardado local en IndexedDB para operar sin conexión."
         }
       ],
       caseStudy: {
-        role: "Diseño, arquitectura frontend/backend y despliegue",
-        status: "En operación privada · Demo pública 100% offline con catálogo semilla",
+        role: "Diseño, desarrollo completo y puesta en marcha",
+        status: "En uso diario · Demo pública local con catálogo de prueba",
         privacyNote:
-          "La demo en vivo corre completamente en tu navegador con IndexedDB y datos semilla genéricos («Abarrotes Demo Norte»), sin conectarse a la base de datos ni exponer información real de la tienda.",
+          "La demo corre directo en tu navegador usando IndexedDB y un catálogo de ejemplo («Abarrotes Demo Norte»), sin conexión a la base de datos real ni datos de la tienda.",
         problem:
-          "El cobro y control de existencias se realizaban de forma manual, provocando lentitud en fila, diferencias al cierre de caja y falta de alertas ante productos por agotarse.",
+          "Unos conocidos llevaban todo el control de su tienda por escrito y de forma manual, lo que hacía lento el cobro, complicaba saber qué faltaba en inventario y dificultaba cuadrar la caja al cierre.",
         solution:
-          "Construí una PWA instalable con React + TypeScript que cobra incluso sin conexión mediante IndexedDB (Dexie.js), escanea códigos desde la cámara y sincroniza ventas e inventario con Supabase al recuperar red.",
+          "Desarrollé una aplicación web instalable (PWA) con React y TypeScript para digitalizar toda la operación diaria de la tienda. Guarda la información localmente con IndexedDB (Dexie.js) para no detenerse si falla el internet, lee códigos de barras desde la cámara y sincroniza con Supabase.",
         highlights: [
-          "Estado reactivo de multi-venta y caja con Zustand, validando stock y granel.",
-          "Persistencia offline-first con cola de sincronización hacia PostgreSQL (Supabase).",
-          "Lectura de códigos de barras integrada con html5-qrcode e impresión térmica 58/80 mm.",
-          "Módulos de proveedores, fiado/crédito, reportes y corte de turno."
+          "Cobro de hasta 3 tickets en paralelo con control de inventario y venta a granel.",
+          "Operación sin conexión con sincronización automática hacia Supabase al recuperar red.",
+          "Lectura de códigos de barras con la cámara (html5-qrcode) e impresión térmica de 58 y 80 mm.",
+          "Módulos de proveedores, cuentas de fiado, reportes y cortes de turno."
         ]
       }
     },
@@ -154,50 +154,50 @@ window.PORTFOLIO_DATA = {
       num: "02",
       year: "2026",
       title: "Hub Operativo — Ventas por Hora, Limpieza y Panel de Liderazgo",
-      context: "Plataforma activa en sucursal · Cortes y auditoría",
+      context: "Operación en sucursal · Cortes y auditoría",
       badge: "Capturas reales",
       cover: "./assets/projects/hub-inicio.png",
       liveDemoUrl: null,
       demoHint: null,
       description:
-        "Centro web de control diario en sucursal que reúne captura de cortes y venta por hora, checklist fotográfico de limpieza y panel de liderazgo para calificar evidencias y emitir dictámenes por turno.",
+        "Aplicación web que desarrollé para sustituir los reportes manuales por WhatsApp en sucursal. Reúne el registro de ventas por hora en base de datos, el checklist fotográfico de limpieza y un panel de liderazgo para revisar y calificar cada turno.",
       stack: ["HTML5", "CSS3", "JavaScript Modular", "PWA", "Supabase", "Cloudflare Workers"],
       gallery: [
         {
           src: "./assets/projects/hub-inicio.png",
           title: "Hub Operativo de Sucursal",
-          caption: "Pantalla principal de acceso rápido a los módulos de Venta por Hora, Auditoría de Limpieza, dinámica de equipo y Panel de Liderazgo con NIP."
+          caption: "Menú principal con acceso directo a Venta por Hora, Auditoría de Limpieza y al Panel de Liderazgo protegido con NIP."
         },
         {
           src: "./assets/projects/hub-panel-lider.png",
           title: "Panel de Liderazgo — Auditoría de Limpieza",
-          caption: "Dictamen de auditoría por fecha, sucursal y turno con calificación ponderada por área (Bien / Regular / Mal), puntaje final en vivo y revisión de evidencias."
+          caption: "Vista de revisión por fecha, sucursal y turno para evaluar cada área (Bien / Regular / Mal), consultar evidencias y calcular el puntaje final automáticamente."
         },
         {
           src: "./assets/projects/hub-ventas.png",
           title: "Cortes y Venta por Hora",
-          caption: "Control cronológico por turno con registro de monto, responsable, estado (reportado / no reportado) y evidencia fotográfica por franja horaria."
+          caption: "Registro horario de ventas por turno con monto, responsable y evidencia, almacenado en base de datos para analizar el flujo de clientes a lo largo del día."
         },
         {
           src: "./assets/projects/hub-limpieza.png",
           title: "Acceso a Auditoría Operativa",
-          caption: "Inicio por sucursal y perfil de turno para ejecución guiada de tareas, captura optimizada en cliente y envío directo al panel de liderazgo."
+          caption: "Acceso por sucursal y turno para subir evidencias de limpieza sin ocupar espacio de almacenamiento en el teléfono de los colaboradores."
         }
       ],
       caseStudy: {
-        role: "Diseño de flujo operativo, desarrollo web y despliegue en edge",
-        status: "En uso activo en sucursal · Galería real con registros ficticios",
+        role: "Diseño del flujo, desarrollo web y despliegue",
+        status: "En uso diario en sucursal · Capturas con datos de ejemplo",
         privacyNote:
-          "Todos los módulos (incluyendo el dictamen de auditoría) se muestran con la interfaz real alimentada con registros ficticios («Operador Demo») y tarjetas SVG de ejemplo sin exponer fotos ni montos reales.",
+          "Las capturas muestran la interfaz real cargada con registros ficticios («Operador Demo») e imágenes de ejemplo para no exponer montos ni fotografías reales de la sucursal.",
         problem:
-          "Los cortes horarios y checklists de limpieza se reportaban manualmente en papel o mensajería, complicando verificar puntualidad, evidencia fotográfica y calificaciones por turno.",
+          "Antes todo se reportaba manualmente en un grupo de WhatsApp: los colaboradores tomaban fotografías, las enviaban y luego escribían la lista en texto. Esto saturaba el grupo de mensajes, consumía almacenamiento en sus teléfonos y hacía muy tardado buscar cualquier registro o evidencia.",
         solution:
-          "Implementé una PWA ligera servida en Cloudflare Workers con Supabase como backend, integrando captura de ventas por hora, auditoría fotográfica de limpieza y un panel de liderazgo para revisar y calificar cada área.",
+          "Digitalicé el proceso en una aplicación web con Cloudflare Workers y Supabase. Ahora el equipo reporta limpieza y cortes en un solo sitio sin llenar la memoria de sus celulares, las consultas toman segundos y guardar las ventas por hora en base de datos permite ver el flujo de gente y el comportamiento de ventas por horario.",
         highlights: [
-          "Panel de liderazgo protegido con NIP para calificar cada área (100% / 50% / 0%) y calcular dictamen final automáticamente.",
-          "Control por franja horaria (T1, T2, T3) con detección automática de fecha operativa nocturna.",
-          "Compresión y procesamiento de imágenes WebP del lado del cliente antes de subir.",
-          "Despliegue estático ultrarrápido en Cloudflare Workers."
+          "Disminución considerable en tiempos de búsqueda frente a grupos de WhatsApp y sin consumir almacenamiento en los celulares del personal.",
+          "Base de datos de ventas por hora que permite analizar el flujo de clientes y cuánto se vende en cada franja horaria.",
+          "Panel de liderazgo protegido con NIP para calificar cada área (100% / 50% / 0%) y emitir el dictamen del turno.",
+          "Compresión automática de fotografías a WebP desde el navegador antes de guardarlas."
         ]
       }
     }
@@ -211,25 +211,25 @@ window.PORTFOLIO_DATA = {
       role: "Gerente de Sucursales / Operaciones y Digitalización",
       org: "Ciber i24h",
       bullets: [
-        "Liderazgo y supervisión integral de sucursales: turnos, atención a usuarios y cumplimiento administrativo.",
-        "Diseño y despliegue del Hub Operativo web para registro de ventas por hora, control de turnos y reportes ejecutivos.",
-        "Desarrollo de módulo de auditoría de limpieza con evidencias fotográficas y panel de liderazgo para calificar cada área.",
-        "Digitalización de reportes a gerencia y soporte correctivo en redes locales y estaciones de trabajo."
+        "Gestión diaria de sucursales enfocada en cumplimiento de ventas, metas, coordinación de turnos y control administrativo.",
+        "Desarrollo de aplicaciones web propias para agilizar procesos que se llevaban de forma manual, desde inventarios y asistencia hasta reportes diarios.",
+        "Creación del Hub Operativo para registrar ventas por hora en base de datos, sustituir reportes manuales por WhatsApp y calificar auditorías de limpieza por turno.",
+        "Soporte técnico preventivo y correctivo en redes locales, impresoras y estaciones de trabajo."
       ],
-      tags: ["Hub Operativo", "Panel de Liderazgo", "Supabase", "PWA", "Cloudflare"]
+      tags: ["Hub Operativo", "Automatización", "Supabase", "PWA", "Cloudflare"]
     },
     {
       period: "Feb 2025 – Ene 2026",
       duration: "12 meses",
       current: false,
       role: "Becario de Análisis de Datos y Automatización",
-      org: "Bosch Rexroth",
+      org: "Bosch Rexroth · Recursos Humanos",
       bullets: [
-        "Implementación de bots y flujos en Power Automate para gestión y control de cursos internos.",
-        "Diseño de dashboards en Excel avanzado (tablas dinámicas, segmentación y macros/VBA) para monitoreo de KPIs.",
-        "Limpieza, depuración y modelado de datos bajo marcos ágiles (Scrum/Kanban)."
+        "Apoyo en el área de Recursos Humanos automatizando procesos administrativos repetitivos mediante flujos y bots en Power Automate.",
+        "Reestructuración de reportes en Excel que se manejaban en tablas planas: implementación de tablas dinámicas, macros/VBA y dashboards para dar seguimiento a KPIs del área (incluyendo indicadores C3).",
+        "Transformación, limpieza y análisis de tablas y datos con Power Query para agilizar reportes y mantener consistencia en la información."
       ],
-      tags: ["Power Automate", "Excel / VBA", "Power Query", "Scrum / Kanban"]
+      tags: ["Power Automate", "Power Query", "Excel / VBA", "Tablas Dinámicas", "KPIs"]
     },
     {
       period: "Ene 2024 – Abr 2024",
@@ -238,10 +238,10 @@ window.PORTFOLIO_DATA = {
       role: "Prácticas de Sistemas — Soporte TI & Desarrollo",
       org: "Torre Administrativa de Santa Catarina",
       bullets: [
-        "Soporte técnico e infraestructura TI en sitio: desde cableado estructurado hasta instalación y configuración de cámaras de seguridad (CCTV), red local y equipos de cómputo.",
-        "Desarrollo de un sistema web de inventarios para el área de soporte, mejorando el seguimiento y trazabilidad de equipos."
+        "Desarrollo de una aplicación web para gestionar el inventario de los equipos físicos distribuidos en todo el municipio.",
+        "Soporte técnico en sitio e infraestructura TI: cableado estructurado, instalación y configuración de cámaras de seguridad (CCTV), impresoras, red local y equipos de cómputo."
       ],
-      tags: ["Soporte TI", "Cableado", "CCTV", "PHP", "MySQL", "JavaScript"]
+      tags: ["Inventario Web", "Soporte TI", "Cableado", "CCTV", "PHP", "MySQL"]
     }
   ],
 
