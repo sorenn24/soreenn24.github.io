@@ -137,6 +137,17 @@ svg {
   top: 12px;
 }
 
+/* Fondo animado de galaxia (detrás del contenido) */
+.galaxy-bg {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  display: block;
+}
+
 /* Specular Liquid-Glass Pill */
 .glass-pill {
   backdrop-filter: blur(10px) saturate(150%);
@@ -319,6 +330,8 @@ svg {
    Layout & Sections
    ========================================================================== */
 .main-wrap {
+  position: relative;
+  z-index: 1;
   padding: 0 24px;
 }
 
@@ -1019,6 +1032,8 @@ button.contact-value:hover {
 }
 
 .site-footer {
+  position: relative;
+  z-index: 1;
   padding: 36px 24px 48px;
   margin-top: 32px;
 }
