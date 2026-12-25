@@ -11,7 +11,7 @@ window.PORTFOLIO_DATA = {
     phone: "+52 81 4108 2955",
     github: "https://github.com/sorenn24",
     linkedin: "https://www.linkedin.com/in/s-villagomez-245b942a6",
-    cv: "https://www.canva.com/d/iZz-Rs7v0fqJg-B",
+    cv: "./assets/CV-Soren-Villagomez.pdf",
     timezone: "America/Monterrey"
   },
 
