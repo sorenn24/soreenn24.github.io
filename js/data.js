@@ -10,7 +10,7 @@ window.PORTFOLIO_DATA = {
     email: "srnvillagomez@gmail.com",
     phone: "+52 81 4108 2955",
     github: "https://github.com/sorenn24",
-    linkedin: "https://www.linkedin.com/in/s-villagomez-245b942a6",
+    linkedin: "https://www.linkedin.com/in/soren-villagomez-245b942a6",
     cv: "./assets/CV-Soren-Villagomez.pdf",
     timezone: "America/Monterrey"
   },

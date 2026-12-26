@@ -429,6 +429,25 @@
     window.addEventListener("scroll", updateActiveNav, { passive: true });
   }
 
+  /* 12. Navegación suave por anclas sin ensuciar el hash de la URL */
+  function initSmoothAnchors() {
+    document.querySelectorAll('a[href^="#"]').forEach((link) => {
+      if (link.classList.contains("skip-link")) return;
+      link.addEventListener("click", (e) => {
+        const href = link.getAttribute("href") || "";
+        if (href.length <= 1 || href === "#visitas") return;
+        const target = document.getElementById(href.slice(1));
+        if (!target) return;
+        e.preventDefault();
+        if (href === "#inicio") {
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        } else {
+          target.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      });
+    });
+  }
+
   document.addEventListener("DOMContentLoaded", () => {
     const y = document.getElementById("current-year");
     if (y) y.textContent = String(new Date().getFullYear());
@@ -443,5 +462,14 @@
     renderProfileSections();
     initCopyEmail();
     initObservers();
+    initSmoothAnchors();
+
+    if (window.location.hash !== "#visitas") {
+      try {
+        window.scrollTo({ top: 0, behavior: "instant" });
+      } catch {
+        window.scrollTo(0, 0);
+      }
+    }
   });
 })();

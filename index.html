@@ -14,6 +14,12 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Onest:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./css/styles.css">
+  <script>
+    if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+    if (location.hash && location.hash !== "#visitas") {
+      history.replaceState(null, "", location.pathname + location.search);
+    }
+  </script>
 </head>
 <body>
   <canvas id="galaxy-bg" class="galaxy-bg" aria-hidden="true"></canvas>
@@ -23,7 +29,7 @@
   <header id="header" class="site-header">
     <div class="header-inner">
       <a href="#inicio" class="header-avatar" aria-label="Soren Villagomez — Inicio">
-        <img src="./assets/avatar-soren.jpg" alt="Soren Villagomez" class="avatar-ring avatar-photo">
+        <span class="avatar-ring">SV</span>
       </a>
 
       <nav class="header-nav" aria-label="Navegación principal">
@@ -76,7 +82,7 @@
       </p>
 
       <div class="hero-pills hero-fade">
-        <a href="https://www.linkedin.com/in/s-villagomez-245b942a6" target="_blank" rel="noopener noreferrer" class="glass-pill hero-pill">
+        <a href="https://www.linkedin.com/in/soren-villagomez-245b942a6" target="_blank" rel="noopener noreferrer" class="glass-pill hero-pill">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"></path>
             <rect x="2" y="9" width="4" height="12"></rect>
@@ -215,10 +221,6 @@
       </div>
 
       <div class="about-stack">
-        <div class="about-avatar">
-          <img src="./assets/avatar-soren.jpg" alt="Soren Villagomez" class="about-avatar-img">
-        </div>
-
         <p class="about-text">
           Estudié <span class="accent-strong">Ingeniería en Desarrollo y Gestión de Software</span> en la Universidad Tecnológica de Santa Catarina. Me enfoco en desarrollar sistemas web y automatizar procesos para reducir el trabajo manual y facilitar la operación diaria.
         </p>
